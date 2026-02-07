@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{graphicx}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage{mathbbol}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{Gray}{gray}{0.85}
+% \definecolor{LightCyan}{HTML}{FC3D21}
+
+\title{Impulsoperator in QM}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+Impulsoperator erzegt Vesrchiebung:
+\begin{equation}
+	\Psi_a = \Psi(x - a)
+\end{equation}
+
+Suche ein $\hat{P}$, sodass:
+\begin{equation}
+	\hat{P}\Psi = \partial_a\Psi_a = -\lambda\partial_x\Psi_a
+\end{equation}
+Dimensionsanalyse: p hat dimension von Impuls, $\lambda$ muss entsprechend gewählt werden. Außerdem will man, dass die Werte Reel sind.
+Mithilfe des Parsevaltheorems lässt sich dies klären: 
+\begin{equation}
+	\braket{\Psi|\hat{P}\Psi} = \braket{\Psi|-\lambda\partial_x\Psi} = \int{dk\overline{\tilde{\Psi}(k)} (-i\lambda k)\tilde{\Psi}(k)} = \int{dk (-i\lambda k) |\tilde{\Psi}(k)|^2}
+\end{equation}
+
+Aus diesem folgt dann, dass $\lambda$ imaginär sein muss, damit das Spekturm von $\hat{P}\in \mathbf{R}$ $\implies \lambda = i\hbar$.
+
+Das heißt: $\boxed{\hat{P} = -i\hbar\partial_x}$
+
+$[\hbar] = Laenge*Impuls = Wirkung$
+
+Unschärferelation: $\Delta x \Delta p \geq \hbar/2$
+$\left[\left< \hat{X}^2 \right> - \left<\hat{X}\right>^2\right]$
+
+
+\end{document}

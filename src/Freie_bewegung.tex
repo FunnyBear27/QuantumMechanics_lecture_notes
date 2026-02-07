@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{bbm}
+\usepackage{framed}
+\usepackage{upgreek}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{Gray}{gray}{0.85}
+\DeclareMathOperator*{\SumInt}{%
+	\mathchoice%
+    {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+
+\definecolor{Gray}{gray}{0.85}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\parit}{\mathcal{S}}
+% \definecolor{LightCyan}{HTML}{FC3D21}
+
+\title{Freie Bewegung}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+Freie Bewegung eines Teilchens zeichnet sich dadurch aus, dass es nur der kontinuierliche Teil des Spektrums vorhanden ist. Also keine Gebundene Zustände. Außerdem heißt das, dass die Eigenfunktionen von $\hat{H}$ nicht in $\Hilb$ sind. Dies führt zur Definition eines Wellenpakets. Ein Wellenpaket ist eine zusammensetzung unendlich vieler solcher Eigenfunktionen, die am Ende Eine normalisierbare Wellenfunktion liefern.
+
+\section*{\centering{Wellenpaket im kont Spektrum}}
+
+$\ket{E}$ ist nicht normierbar für $E\in\sigma_c(\hat{H})$: Wellenpaket $\ket{\Psi} = \int_{\sigma_c} dE \ket{E}\Psi_{\hat{H}}(E)$. Also $\Psi_{\hat{H}} \in S_{\hat{H}}: \braket{\Psi_{\hat{H}} \mid \Psi_{\hat{H}}} = 1$. 
+
+Spektraldarstellung $\implies \braket{\Psi \mid \Psi} = 1 \implies \ket{\Psi} $ ist normiert $\in \Hilb$ \\ 
+
+\noindent Bsp. für $\Psi_{\hat{H}}(E):$ 
+\[
+	\Psi_{\hat{H}}(E) = 
+	\begin{cases}
+		(\Delta E)^{-1/2}, &\text{ für } E \in [E_0, E_0+\Delta E] \\
+		0, &\text{sonst}
+	\end{cases}
+\]
+
+Der Wert von $\Psi$ ist so gewählt, dass beim Skalarprodukt 1 herauskommt.\\ 
+\textbf{Gauss'sches Wellenpaket:}
+
+Wir definieren zunächst das Wellenpaket im Energie-Raum (Spektraldarstellung von $\hat{H}$):
+\begin{equation}
+	\ket{\Psi} = \displaystyle\sum_{s=\pm}\int_0^{\infty}\ket{E,s} \Psi_{\hat{H}}(E, s)dE
+\end{equation}
+Diese Gleichung beschreibt die Zerlegung unseres Wellenpakets ($\ket{\Psi}$) in dessen Bestandteile (Eigenvektoren) im Energie-Raum. \\ 
+Letztendlich wollen wir wissen, wie die Wellenfunktion $\ket{\Psi}$ im Ortsraum aussieht. Das macht man am einfachsten, indem man zunächst aus dem Energie-Raum in Impulsraum geht. \\ 
+
+Wir definieren die Größe "Wellenzahl" als $k = \displaystyle\frac{\left\lvert p \right\rvert}{\hbar}$. Mit dieser Definition (und $\hbar = m = 1$) wird $E = \displaystyle\frac{p^2}{2m} \rightarrow E = \displaystyle\frac{k^2}{2}$
+\begin{equation}
+	\ket{E, \pm} = \displaystyle\frac{1}{\sqrt{k}}\ket{\pm k} 
+\end{equation}
+
+Diese Transformation hat keine Oszillationsterme, weil H bereits k beinhaltet. Dies sind also keine unabhängigen Basisvektoren
+Der Übergang zu k-Raum macht Sinn, weil $\braket{x \mid k} = \displaystyle\frac{1}{\sqrt{2\pi}}e^{ikx}$. 
+Im Weiteren wird eine Variablentransformation $E \rightarrow k$ im Integral verwendet. Dazu rechnet man aus: $E = \displaystyle\frac{k^2}{2} \implies dE = kdk$.
+
+Da $\Psi_{k}$ aus $\ket{k}$ zusammengesetzt ist, lässt sich $\Psi(x)$ folgendermaßen ausrechnen:
+\begin{equation}
+    \begin{split}
+		\ket{\Psi} &= \displaystyle\sum_{s=\pm}\int_0^{\infty}\ket{E,s} \Psi_{\hat{H}}(E, s)dE = \displaystyle\sum_{s=\pm}\int_0^{\infty} \displaystyle\frac{1}{\sqrt{k}}\ket{sk}\displaystyle\frac{1}{\sqrt{k}}\tilde{ \Psi }(k)kdk \\ 
+				   &= \displaystyle\sum_{s=\pm}\int_0^{\infty} \ket{sk}\tilde{\Psi}(sk)dk = \int_0^{\infty} \ket{k}\tilde{\Psi}(k)dk + \int_0^{\infty} \ket{-k}\tilde{\Psi}(-k)dk \\ 
+				   &= \int_{-\infty}^{\infty} \ket{k}\tilde{\Psi}(k)dk \implies 
+				   \braket{x \mid \Psi} = \int_{-\infty}^{\infty} \braket{x \mid k}\tilde{\Psi}(k)dk \\ 
+				   &= \displaystyle\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \tilde{\Psi}(k) e^{ikx} dk
+	\end{split}
+\end{equation}
+
+\hrule
+\section{\centering{Zeitentwicklung eines Gauss'schen Wellenpakets:}}
+
+Unter $\hat{H} = \displaystyle\frac{\hat{P}^2}{2m}$. 
+
+\underline{In Spektraldarstellung:} \[
+	\Psi_{\hat{H}}(E, t) =  e^{-itp^2/2m\hbar}\Psi_{\hat{H}}(E, t=0); \displaystyle\frac{p^2}{2m} = E
+\] 
+Diese Form von $\Psi_{\hat{H}}$ kommt aus der Zeitentwicklungsgleichung $\ket{\Psi_t} = \ket{\Psi_0}e^{-it\hat{H}/\hbar}$
+
+\underline{In Ortsdarstellung} zerfließt das Wellenpaket: \[
+	\Delta x(t) \propto \sqrt{1+\tau^2} \approx \tau 
+\]
+Wobei $\tau = 2a\hbar t / m$ und $a = \Delta x (t=0)$. Eine gute Vorstellung ist, dass wenn ein Teilchen im Ortsraum gut lokalisiert ist, ist dessen Impuls unbekannt. Das heißt, dass zum nächsten Zeitpunkt das "Spektrum" der Verschiebung durch den Impuls sehr breit ist. Dies erzeugt eine bretere Wahrscheinlichkeitsverteilung im Ortsraum.
+
+\begin{figure}[h]
+		\includegraphics[width=0.95\textwidth]{./Zerfliessen.png}
+\end{figure}
+
+\newpage
+
+\section{\centering{Dispersion}}
+Sei $\ket{\Psi_{p_0}} \in \Hilb$ ein Wellenpaket, das um $p_0$ eng lokalisiert ist. D.h.:\[
+	\tilde{\Psi}_{p_0}(p) \approx 0 \; \forall p \notin \left[ p_0 - \Delta p, p_0 + \Delta p \right] 
+\]
+
+Außerdem Annahme: Energie nur Funktion des Impulses. 
+\[
+	\hat{H}\tilde{\Psi}(p) \approx F(p)\tilde{\Psi}(p) \iff \hat{H} = F(\hat{P})
+\]
+
+Diese Approximation ist gut für Fälle, wo V(x) klein im Vergleich zum Impuls. Z.B. in Festkörperphysik und Optik. 
+
+Taylor-Entwicklung von $F_0$(Impulsdarstellung): 
+\[
+	F(p) \approx F_0 + (p-p_0)F_0' + \displaystyle\frac{1}{2}(p-p_0)^2F_0''
+\]
+
+Zeitentwicklung für ein Wellenpaket ($\hbar = 1$)
+\begin{equation}
+    \begin{split}
+		\braket{p \mid \Psi_t} &= \tilde{\Psi}_t(p) = e^{-itF(p)}\tilde{\Psi}_0(p) \\
+							   &\approx e^{-itF_0-it(p-p_0)F_0' - it \frac{1}{2}(p-p_0)^2F_0''}\braket{p \mid \Psi_0} \\ 
+							   &= \braket{p \mid \underbrace{e^{-it(F_0-p_0F_0')}}_\text{(a)} \: \underbrace{e^{-itF_0'\hat{P}}}_\text{(b)} \: \underbrace{e^{-it \frac{1}{2}(\hat{P}-p_0)^2F_0''}}_{(c)} \mid \Psi_0}
+    \end{split}
+\end{equation}
+
+\begin{framed}
+	\begin{itemize}
+		\item[(a)] Phasenfaktor; Redefinition des Energienullpunkts: Verschiebung mittlerer Energie um $p^2/2m$
+		\item[(b)] Ortsverschiebung um einen Wert $tF_0'$. $F_0'$ ist die Geschwindigkeit. 
+		\item[(c)] Bestimmt Zerfliessen (Dispersion) Wellenpakets. $\hat{P} - p_0$ ist die Abweichung vom zentralen Impuls $p_0$. Freies Teilchen: $F_0'' = 1/m$ - Schwere Teilchen zerfließen Langsamer. Dies hat die Form $e^{-it\hat{H}_D}$, $\hat{H}_D = \frac{1}{2}(\hat{P} - p_0)^2 F_0''$ (Hier sieht man auch im Vergleich mit $\hat{H}_{frei}=\frac{\hat{P}^2}{2m}$, dass $F_0''$ Rolle der inversen Masse übernimmt)
+	\end{itemize}
+\end{framed}
+
+In diesem Zusammehang ist auch die De-Broglie Wellenlänge wichtig. Sie gibt Maß für Größenskala des Zustands: 
+
+\begin{equation}
+	\boxed{ \lambda = \frac{p}{h} }
+\end{equation}
+
+
+
+
+\end{document}

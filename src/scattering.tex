@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{framed}
+\usepackage{bbm}
+\usepackage{dsfont}
+\usepackage{upgreek}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage{fancybox}
+\usepackage{xfrac}
+\usepackage{tcolorbox}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{nice_orange}{HTML}{D79921}
+\definecolor{eq_black}{HTML}{32302F}
+\definecolor{tab_black}{HTML}{282828}
+\definecolor{nice_black}{HTML}{282828}
+\definecolor{nice_white}{HTML}{FBF1C7}
+\definecolor{Gray}{gray}{0.85}
+\DeclareMathOperator*{\SumInt}{%
+	\mathchoice%
+    {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+
+\definecolor{Gray}{gray}{0.85}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\parit}{\mathcal{S}}
+\newcommand{\KHilb}{\mathcal{K}}
+\newcommand{\1}{\mathds{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\hH}{\hat{H}}
+\newcommand{\hh}{\hat{h}}
+\newcommand{\hP}{\hat{P}}
+\newcommand{\hX}{\hat{X}}
+\newcommand{\hY}{\hat{Y}}
+\newcommand{\hZ}{\hat{Z}}
+\newcommand{\hL}{\hat{L}}
+\newcommand{\hS}{\hat{S}}
+\newcommand{\Vcoul}{\frac{1}{\left\lvert \vra - \vrb \right\rvert}}
+\newcommand{\hPi}{\hat{\Pi}}
+\newcommand{\On}{\mathcal{O}}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\vra}{\vec{r_1}}
+\newcommand{\vrb}{\vec{r_2}}
+\newcommand{\us}{\uparrow}
+\newcommand{\ds}{\downarrow}
+
+\newcommand{\borbox}[1]{%
+	\begin{tcolorbox}[
+		colback=eq_black!95!nice_orange,
+		colframe=nice_orange!70!black,
+		coltext=nice_white,
+		colbacktitle=nice_orange!100!black,
+		fontupper=\Large\bfseries,
+		fonttitle=\centering\LARGE\bfseries,
+		title={#1}]
+	}
+\newcommand{\eorbox}{\end{tcolorbox}}
+
+\pagecolor{nice_black}
+\color{nice_white}
+\title{Scattering theory}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+\setlength{\tabcolsep}{10pt} % Default value: 6pt
+\renewcommand{\arraystretch}{1.5} % Default value: 1
+
+\maketitle
+
+When a wave packet travels through a potential, it experiences some changes it time and direction. By studying such situations, we can draw conclusions about the potential.
+
+In potential scattering, energy is conserved, so the only thing that might be changing is directing (and/or time delays). 
+
+The potential is typically created by a target - a large immobilized particle
+
+\section{General framework}
+\underline{Scattering is studied at distances and times larger then those of the target}. When a beam is focused on the target, the real interaction happens at a scale of the target. What is actually being measured is some sort if deviation on the scale of laboratory.
+
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]{./streuung.png}
+	\end{center}
+\end{figure}
+
+We define two scattering cross sections:
+\begin{itemize}
+	\item total cross section $\sigma_{tot}$ - "Shadow of the target", where no particles are detected
+	\item differential cross section $\sigma_p(\phi, \theta)$ 
+\end{itemize}
+Both depend, in general, on the momentum. 
+
+\subsection{Elastic scattering or potential scattering}
+Such interactions conserve the energy of the scattered particle. Therefore, we suppose that the target is infinitely inert: 
+\[
+	V(\vec{r}) \stackrel{ \left\lvert \vec{r} \right\rvert \rightarrow \infty}{ \longrightarrow }0
+\]
+Schroedinger equation for free motion: $-\displaystyle\frac{\Delta}{2}\Psi = \displaystyle\frac{p^2}{2}\Psi$. $\left\lvert \vec{p} \right\rvert = \left\lvert \vec{r}_s \right\rvert$. 
+
+W.l.o.g. $\vec{p} = (0, 0, p) \rightarrow \vec{p}_s = p(\cos{\phi} \sin{\theta}, \sin{\phi}\sin{\theta}, \cos{\theta})$
+
+\section{First Born approximation}
+\[
+\sigma(\phi, \theta) = \left\lvert f_{\vec{p}}(\phi,\theta) \right\rvert^2
+\]
+$f_{\vec{p}}$ is called scattering amplitude.\\ 
+First Born approximation: 
+\begin{equation}
+f_{\vec{p}} \approx f_{\vec{p}}^{(1)}: -2\pi f_{\vec{p}}(\phi_s, \theta_s) \approx \braket{\vec{p}_s \mid V \mid \vec{p} }
+\end{equation}
+
+Normalization: $\braket{\vec{r} \mid \vec{p}} = e^{i \vec{p} \vec{r}}: \braket{\vec{p} \mid \vec{p'}} = (2\pi)^3\delta^{(3)}(\vec{p} - \vec{p'})$\\ 
+The formula (1) is basically a Fourier transformation of the potential from the position space: 
+\[
+	f_{ \vec{p} }^{(1)}(\phi_s, \theta_s) = -\displaystyle\frac{1}{2\pi} \int d^3r e^{-i(\vec{p}_s-\vec{p})\vec{r}} V( \vec{r} )
+\]
+\section{Huygens' principle and spherical waves in QM}
+Every point of a wavefront creates a secondary spherical wave. \\ 
+In QM: Spherical wave with a point-like source: $e^{\pm \left\lvert \vec{p} \right\rvert r \hbar /r}$. Two cases: 
+\begin{itemize}
+	\item $+p$: outgoing wave 
+	\item $-p$: incoming wave
+\end{itemize}
+The interesting part of the equation is the factor $\displaystyle\frac{1}{r}$. It goes back to what happens geometrically. Since we are basically describing a quantum mechanical state, one of the characteristics of which is the statistical nature, we need to be able to talk about probabilities. The $f_{ \vec{p} }$ is an amplitude. I.e. The square of it gives us the probability that the particle is in some region of the sphere. The surface area of the sphere scales with r as $r^2$. That's why the probability is proportional to $\displaystyle\frac{1}{r^2} \implies$ the amplitude is proportional to $\displaystyle\frac{1}{r}$. 
+
+This is basically just normalization.
+
+Schroedinger equation for the free motion: $-\displaystyle\frac{1}{2}\Delta \frac{e^{\pm i p r}}{r} \stackrel{!}{=} \displaystyle\frac{p^2}{2} \displaystyle\frac{e^{\pm i p r}}{r} + 2\pi\delta^{(3)}( \vec{r} ) \sim$ Green's function!
+
+The delta function appears at the origin since otherwise, the laplace operator explodes, and the spherical wave no more solves the Schroedinger equation. 
+
+\newpage
+
+\section{Scattering of (quantum-mechanical) waves}
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]{huygens.png}
+	\end{center}
+\end{figure}
+
+Interference of all waves. The equation:
+\begin{equation}
+	\Psi( \vec{r} ) \lvert_{V( \vec{r} ) = 0} = e^{ \vec{p} \vec{r} } + \int_{ \vec{s}: V( \vec{s} ) \neq 0 } d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert}}{ \left\lvert \vec{r} - \vec{s} \right\rvert } u( \vec{s} )
+\end{equation}
+In words, the resulting wave function (outside the potential) is a sum of the unperturbed plane wave function and the superposition of all secondary waves from every scattering center (i.e. every point of the potential) 
+
+$u( \vec{s} )$ carries the actual scattering information. We are not really intersted in discussing the wave function in the near proximity of the potential source, so such details are, for now, irrelevant. And when the measurement is conducted far away, any shape of the potential will look like a point (up to a small correction)
+
+\subsection{Macroscopic form of the scattering solution}
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]{macroscattering.png}
+	\end{center}
+\end{figure}
+
+Again, we see a single spherical wave. But the interference pattern depends on the single secondary microscopic waves. These interference pattern \underline{defines the intensity}. So: 
+\begin{equation}
+	\Psi( \vec{r} ) \stackrel{ \vec{r} \rightarrow \infty}{\sim} e^{i \vec{p} \cdot \vec{r} } + \frac{e^{ipr}}{r}f_p(\phi,\theta)
+\end{equation}
+ \newpage 
+
+ Again, the shape of the solution is the sum of the incoming wave and a spherical wave multiplied by the angle-dependent factor, which reduces the more complex information of $u(\vec{s} )$. We can also calculate this function as follows: 
+ \begin{equation}
+	 f_p(\phi, \theta) = -\frac{1}{2\pi} \braket{\vec{p }_s  \mid \hat{V} \mid \Psi_{ \vec{p} }}
+ \end{equation}
+
+ We see, that the first Born approximation replaces the actual scattering solution ($ \ket{\Psi_{ \vec{p} }}$) with a plane wave $\ket{\vec{p}}$. 
+
+ $f_{ \vec{p} }(\phi, \theta) = e^{i\varphi( \vec{p}_s )} \left\lvert f_{ \vec{p} } (\phi, \theta) \right\rvert$ is a way to separate the direction (complex phase) from the it's magnitude. The first factor is called the \underline{"Scattering phase"} $\varphi(\phi, \theta, p)$. \textbf{Importantly, it contains information about time}: 
+
+ The big value of the derivative $\frac{\partial \varphi}{\partial p_s}$ - strong delay in scattering. $\implies $ Resonances in scattering experiments have a big value of $\frac{\partial \varphi}{\partial p_s}$: classically, we can imagine it as a particle that approaches the scattering potential and gets "stuck" there for a while before flying away. The time, that the particle spends in proximity of the scattering center is the delay in time. We have also seen similar behaviour in case of a finitely deep potential well, when a particle in free motion approached the potential "well", it looked almost like a bound state before continuing it's normal motion
+
+ \subsection{Exact solution: Lippmann Schwinger equation and Born series}
+ The exact solution for the form of the wave function is given by a recursive equation of the following form:
+ \begin{equation}
+	 \Psi_{ \vec{p} }( \vec{r} ) = e^{i \vec{p} \cdot \vec{r}}- \displaystyle\frac{1}{2\pi} \int d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert} }{\left\lvert \vec{r} - \vec{s} \right\rvert} V( \vec{s} ) \Psi_{ \vec{p} }(\vec{s})
+ \end{equation}
+ It is very convenient, that this is an integral equation, since it can be iteratively solved by repeatedly inserting it in itself: 
+ \begin{equation}
+     \begin{split}
+		 \Psi_{ \vec{p} }( \vec{r} ) &= e^{i \vec{p} \cdot \vec{r}}- \displaystyle\frac{1}{2\pi} \int d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert} }{\left\lvert \vec{r} - \vec{s} \right\rvert} V( \vec{s} ) \Psi_{ \vec{p} }(\vec{s}) \\ 
+									 &= e^{i \vec{p} \cdot \vec{r}}- \displaystyle\frac{1}{2\pi} \int d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert} }{\left\lvert \vec{r} - \vec{s} \right\rvert} V( \vec{s} ) \left[ e^{i \vec{p} \cdot \vec{s}}- \displaystyle\frac{1}{2\pi} \int d^3s' \displaystyle\frac{e^{ip \left\lvert \vec{s} - \vec{s'} \right\rvert} }{\left\lvert \vec{s} - \vec{s'} \right\rvert} V( \vec{s'} ) \Psi_{ \vec{p} }(\vec{s'})\right] \\ 
+									 &=e^{i \vec{p} \cdot \vec{r}}- \displaystyle\frac{1}{2\pi} \int d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert} }{\left\lvert \vec{r} - \vec{s} \right\rvert} V( \vec{s} ) e^{i \vec{p} \cdot \vec{s}} + \displaystyle\frac{1}{4\pi^2}\int \int d^3s d^3s' \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert} }{\left\lvert \vec{r} - \vec{s} \right\rvert} V( \vec{s} )\displaystyle\frac{e^{ip \left\lvert \vec{s} - \vec{s'} \right\rvert} }{\left\lvert \vec{s} - \vec{s'} \right\rvert} V( \vec{s'} ) \Psi_{ \vec{p} }(\vec{s'}) \\ 
+									 &= \dots
+     \end{split}
+ \end{equation}
+ \underline{This expansion is called "Born expansion for scattering solution $\Psi_{ \vec{p} }$ "}\\ 
+ \borbox{Born series for scattering solution}
+	By interation of the Lippmann Schwinger equation, one obtains an expansion for the scattering solution:
+	\[
+		\Psi_{ \vec{p} } =\Psi_{ \vec{p} }^{(0)} + \Psi_{ \vec{p} }^{(1)} + \Psi_{ \vec{p} }^{(2)} + \dots
+	\]
+	Where the n-th term contains the potential n times: 
+	\begin{equation}
+	    \begin{split}
+			\Psi_{ \vec{p} }^{(0)} &= e^{i \vec{p} \cdot \vec{r}} = \braket{\vec{r} \mid \vec{p}} \\ 
+			\Psi_{ \vec{p} }^{(1)} &= -\displaystyle\frac{1}{2\pi}\int d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert }}{\left\lvert \vec{r} - \vec{s} \right\rvert}V( \vec{s} )e^{ \vec{p} \cdot \vec{s} } \\ 
+\Psi_{ \vec{p} }^{(2)} &=\displaystyle\frac{1}{4\pi^2}\int\int d^3s' d^3s \displaystyle\frac{e^{ip \left\lvert \vec{r} - \vec{s} \right\rvert }}{\left\lvert \vec{r} - \vec{s} \right\rvert}V( \vec{s} )e^{ \vec{p} \cdot \vec{s} } \displaystyle\frac{e^{ip \left\lvert \vec{s} - \vec{s'} \right\rvert }}{\left\lvert \vec{r} - \vec{s'} \right\rvert}V( \vec{s'} )e^{ \vec{p} \cdot \vec{s'} } \\ 
+					   &\dots
+	    \end{split}
+	\end{equation}
+ \eorbox
+
+ So, the first Born approximation is: \[
+ -2\pi f_{ \vec{p} }(\phi_s, \theta_s) = \braket{\vec{p}_s \mid V \mid \Psi_{ \vec{p} } } \approx  \braket{\vec{p}_s \mid V \mid \Psi_{ \vec{p} }^{(0)} } = \braket{\vec{p}_s \mid V \mid \vec{p} }
+ \]
+
+
+
+
+
+
+
+
+\end{document}

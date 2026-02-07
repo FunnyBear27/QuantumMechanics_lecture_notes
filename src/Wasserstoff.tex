@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{framed}
+\usepackage{bbm}
+\usepackage{dsfont}
+\usepackage{upgreek}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{Gray}{gray}{0.85}
+\DeclareMathOperator*{\SumInt}{%
+	\mathchoice%
+    {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+
+\definecolor{Gray}{gray}{0.85}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\parit}{\mathcal{S}}
+\newcommand{\KHilb}{\mathcal{K}}
+\newcommand{\1}{\mathds{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\hH}{\hat{H}}
+\newcommand{\hP}{\hat{P}}
+\newcommand{\hX}{\hat{X}}
+\newcommand{\hY}{\hat{Y}}
+\newcommand{\hZ}{\hat{Z}}
+\newcommand{\hL}{\hat{L}}
+\newcommand{\ot}{\otimes}
+\newcommand{\A}{\text{Å}}
+
+
+\title{Wasserstoffatom}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\section{Vorauswissen aus 3D HO}\label{sec:vorauswissen_aus_d_ho} % (fold)
+
+\subsection{Raum}
+
+Wir sind jetzt im Raum $\Hilb = L^2(d\Omega, S_2) \otimes L^2(r^2dr, \R_+) = L^2(d\phi, [0, 2\pi)) \otimes L^2(d\eta, [-1, 1]) \otimes L^2(r^2dr, \R_+) $ Raum der quadratintegrierbaren Funktionen auf Kugelfläche des Radius 1. Auch bekannt als Kugelflächenfunktionen oder \textbf{Spherical Harmonics} 
+
+\subsection{Hamiltonian}
+\begin{framed}
+    \begin{equation}
+		\hH = \1 \otimes \hH_r + \hL^2 \otimes \frac{1}{r^2}
+	\end{equation}
+\end{framed}
+
+Wobei:
+\begin{itemize}
+	\item $ \hH_r = \frac{1}{2}\left( -\Delta_r + r^2 \right) = \frac{1}{2}\left( -\frac{1}{r^2}\partial_rr^2\partial_r + r^2\right)$
+	\item $-\hL^2 = \left( \partial_\eta \left( 1-\eta^2 \right)\partial_\eta + \frac{1}{1-\eta^2}\partial_\phi^2 \right) $
+\end{itemize}
+\subsection{Eigenlösungen}
+\begin{framed}
+	\begin{equation}
+		\ket{\phi_{lm}} = \ket{l, m} \otimes \ket{\alpha_l}
+	\end{equation}
+\end{framed}
+Wobei:
+\begin{itemize}
+	\item $\hL^2 \ket{l,m} = \ket{l,m}l(l+1)$
+	\item $\hH_l \ket{\alpha_l} = \ket{\alpha_l} E_{nl}$
+	\item $\hH_l = \frac{1}{2} \left( -\frac{1}{r^2}\partial_rr^2\partial_r + \frac{l(l+1)}{r^2} + r^2 \right)$. Wenn man die spektrale Zerlegung von $\hL^2$ gefunden hat, lasst sich eine Diagonalmatrix erstellen, die die Eigenwerte von $\hH$ als Funktionen \underline{ausschießlich von $r$} als Einträge enthält ($l$ "numeriert" diese Einträge durch). Multiplizert man dann die Matrix mit dem Vektor der Eigenfunktionen von $\hH$, so reduziert sich das Problem auf unendlich viele 1D-Eigenwertprobleme der Form:
+		\[
+			\hH_l \ket{\alpha_l} = E_{nl}\ket{\alpha_l}
+		\]
+	\item $\braket{r \mid \alpha_l} = \chi_{\alpha_l}(r)$ = (Polynom in r) $\times r^{r^2/2}$
+\end{itemize}
+
+\subsection{HO in kartesischen Koordinaten}
+\begin{framed}
+	\begin{equation}
+		\begin{split}
+			\Psi(x,y,z) &= ( \bra{x} \ot \bra{y} \ot \bra{z})( \ket{k} \ot \ket{m} \ot \ket{n} )\\ 
+						&\approx H_k(x)H_m(y)H_n(z)e^{x^2/2}e^{y^2/2}e^{z^2/2} 
+		\end{split}
+	\end{equation}
+\end{framed}
+Wobei $H_k, H_m, H_n$ orthogonale Hermite-Polynome sind\\
+Interessanterweise: 
+
+Nimmt man z.B. $H_n(z)$. In sphärischen Koordinaten lässt sich $z$ darstellen als:
+
+$z=r\cos{\theta}=r\eta$\\ 
+\underline{In sphärischen Koordinaten wird diese orthogonale Polynome durch sogenannte}\\
+	\underline{\textbf{Laguerre-Polynome} ersetzt}
+% section Vorauswissen aus 3D HO (end)
+
+\section{H-Atom}\label{sec:h_atom} % (fold)
+Dies ist ein Rotationssymmetrisches System. 
+Das Hamiltonoperator hat die Form: 
+
+\begin{framed}
+	\begin{equation}
+		\begin{split}
+			\hH &= -\displaystyle\frac{\hbar^2}{2\mu}\Delta + V(r); \;\; \text{ $\mu \approx$ reduzierte Masse}\\ 
+			\hH_{ml} &= -\displaystyle\frac{1}{2\mu}\displaystyle\frac{1}{r^2}\partial_rr^2\partial_r + \displaystyle\frac{l(l+1)}{2\mu r^2} + V(r)
+		\end{split}
+	\end{equation}
+\end{framed}
+Man sieht, dass das Hamiltonoperator bezüglich $m$ entartet ist. 
+
+\noindent{Ein wesenlicher (einziger) Unterschied zwischen HO und H-Atom:}
+\begin{itemize}
+	\item HO: $V(r) \propto \displaystyle\frac{r^2}{2}$, $E_k = \frac{3}{2} + n\hbar\omega$, (Polynom r) $e^{r^2/2}$
+	\item \underline{H-Atom:} $V(r) \propto -\displaystyle\frac{1}{r}$ (Coulombartig), $E_k\propto\frac{1}{n^2}$, (Polynom r) $e^{-r/n}$
+\end{itemize}
+
+\textbf{Hängt nicht von $m$ und $l$ ab!!!}
+
+% section H-Atom (end)
+
+\subsection{Hamiltonoperator, Einheiten}\label{sub:hamiltonoperator_einheiten} % (fold)
+\begin{itemize}
+	\item Elektronenladung: $q_e = -e$
+	\item Kernladung: $q_p = e $
+	\item Coulombpotential: $V(\vec{r}) = -\frac{q_pq_e}{4\pi\epsilon_0}\frac{1}{\left\lvert \vec{r} \right\rvert}$
+	\item Reduzierte Masse: $\frac{1}{\mu} = \frac{1}{m_p} + \frac{1}{m_e}$
+	\item Massenverhältnis: $\frac{m_p}{m_e} \approx 1800$. Vergleiche Erde-Sonne: $\frac{m_{s}}{m_e} \approx 3 \times 10^6$
+\end{itemize}
+\newpage
+Exakte wichtige Zahlen:
+\begin{itemize}
+	\item $m_e = 9,11 \times 10^{-31} kg \approx 500 KeV/c^2$
+	\item $m_p = 1.67\times 10^{-27} kg \approx 1 GeV/c^2$
+	\item $e = 1.60 \times 10{-19} C$
+	\item $\epsilon_0 = \frac{1}{\mu_0c^2}$
+	\item $\mu_0 = 4\pi\times 1.e - 7$
+	\item $h=6.63\times 10^{-34} Js$
+\end{itemize}
+
+% subsection Hamiltonoperator, Einheiten (end)
+
+\begin{center}
+	Skalierung des Wasserstoffatoms
+\end{center}
+\begin{equation}
+    \hH = \frac{\hbar}{2m_e}\Delta - \frac{e^2}{4\pi\epsilon_0}\frac{1}{r}
+\end{equation}
+Wir definieren:
+
+
+\begin{framed}
+	\begin{equation}
+		a_0 = \frac{4\pi\epsilon_0}{e^2}\frac{\hbar^2}{m^e} \approx 0.529\A \;\;\; r\rightarrow a_0r
+	\end{equation}
+\end{framed}
+Mit dieser Definition:
+\begin{equation}
+    \hH = \displaystyle\frac{\hbar^2}{m_ea_0^2}\left( -\displaystyle\frac{1}{2}\Delta - \frac{1}{r} \right)
+\end{equation}
+
+Außerdem eine neue Energieeinheit:
+\begin{equation}
+    1(a.u.) = 2Ry = \displaystyle\frac{\hbar^2}{m_ea_0^2} \approx 27.21eV
+\end{equation}
+
+\subsubsection{Größenordnung eines H-Atoms}\label{sec:erwartungswert_der_geschwindigkeit_eines_elektrons} % (fold)
+
+Um das auszurechnen, braucht man nun nur die Grundzustandsenergie eines H-Atoms: 
+
+$E_0 = -0.5 (a.u.) = -1Ry = -13.6eV$. \\ 
+Somit:
+\begin{equation}
+	\left\langle \hat{T} \right\rangle = \left\langle -\frac{1}{2}\Delta = \frac{1}{2}\frac{1}{r} \right\rangle \text{Virial Theorem}
+\end{equation}
+Der Erwartungswert der Energie ist dann:
+\begin{equation}
+    E = \left\langle \hH \right\rangle = \left\langle -\frac{1}{2}\Delta-\frac{1}{r} \right\rangle = -\frac{1}{2}\left\langle \frac{1}{r} \right\rangle
+\end{equation}
+\begin{equation}
+	E_0 = -\frac{1}{2} = -\frac{1}{2}\left\langle \frac{1}{r} \right\rangle \implies \left\langle \frac{1}{r} \right\rangle = 1\A^{-1}
+\end{equation}
+
+Das heißt: die Größe eines H-Atoms ist ungefähr Ein $\A$ngström. 
+
+
+% subsubsection Erwartungswert der Geschwindigkeit eines Elektrons (end)
+
+\newpage
+\subsection{Geschwindigkeit eine Elektrons}\label{sub:geschwindigkeit_eine_elektrons} % (fold)
+Diese wird genauso ausgerechnet, wie die Größe eines H-Atoms: 
+\[
+	\left\langle \hat{T} \right\rangle = \frac{1}{2}
+\]
+Nun "Klassisch":
+\begin{equation}
+	\begin{split}
+		\frac{1}{2} m_e v_0^2 &:= \left\langle \hat{T} \right\rangle = \frac{1}{2}(a.u.) = \frac{\hbar^2}{2m_ea_0^2} = \frac{\hbar^2}{2m_e} \times \frac{e^4m_e^2}{16\pi^2\epsilon_0^2 \hbar^4} = \frac{m_ee^4}{32\pi^2\epsilon_0^2\hbar^2} \implies\\ 
+		v_0 &= \frac{e^2}{4\pi\epsilon_0\hbar}
+	\end{split}
+\end{equation}
+
+Nun vergleicht man diesen Wert mit der Lichtgeschwindigkeit:
+\[
+	\displaystyle\frac{v_0}{c} = \frac{e^2}{4\pi\epsilon_0\hbar c} =: \alpha = \displaystyle\frac{1}{137}
+\]
+
+Dies ist eine Konstante, die Arnold Sommerfeld im Jahr 1916 eingeführt hat:
+\begin{center}
+\begin{framed}
+	Fine-structure constant
+	\begin{equation}
+	\displaystyle{\alpha} \approx \displaystyle\frac{1}{137}
+	\end{equation}
+\end{framed}
+\end{center}
+In Einheiten der Elektrodynamik:
+\[
+	\alpha = \displaystyle\frac{e^2}{\hbar c}
+\]
+\underline{Atomare Einheiten (a.u.):}
+
+$ m_e=\hbar=e^2=4\pi\epsilon_0 = 1 \implies a_0 = v_0 = \alpha c = 2Ry = 1$
+
+% subsection Geschwindigkeit eine Elektrons (end)
+\section{Qualitative Diskussion}\label{sec:qualitative_diskussion} % (fold)
+Coulombpotential:
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]{h_atom_pot.png}
+	\end{center}
+	\caption{}\label{fig:}
+\end{figure}
+\newpage
+Was soll diskutiert werden: 
+\begin{itemize}
+	\item Energieabstände: sinken mit steigender Energie
+	\item Räumliche Ausdehnung: Zustände mit Energie $E \approx 0$ werden sehr ausgedehnt (Rydberg Zustände)
+	\item Verhalten bei $r \rightarrow \infty$: $e^{-kr}$ (Wie im endlichen Potentialtopf). wenn eine Wellenfunktion weit "in die Potentialwände eindringt", fällt die Energie proportional zu dieser Formel ab.
+	\item Verhalten nahe $r \rightarrow 0$: $r^l$ (Drehimpuls $l$). Je größer der Drehimpuls ist, desto schwieriger es für die Wellenfunktion sich dem Kern zu nähern. Vgl. "Impaktparameter"
+	\item Anzahl der Nullstellen
+\end{itemize}
+
+
+\subsection{Eigenfunktionen der gebundenen Zuständen}
+
+\begin{equation}
+	\boxed{ \Psi_{mln}(\phi, \eta, r) = \Upsilon_{lm}(\phi, \eta) \left( \displaystyle\frac{2r}{n} \right)^l e^{-r/n} L^{2l+1}_{n-l-1}( \frac{2r}{n} ) / Norm }
+\end{equation}
+
+\begin{itemize}
+	\item $\Upsilon_{lm}(\phi, \eta)$: Winkelabhängigkeit, bestimmt Drehimpuls. Sind Eigenfunktionen des Drehimpulses
+	\item $\left( \displaystyle\frac{2r}{n} \right)^l$: Drehimpulsbarriere. Verhalten bei kleinen R. $l$...Drehimpuls. 
+	\item $e^{-r/n}$: $r\rightarrow\infty$ Verhalten, exponentielle Dämpfung bei großen Distanzen
+	\item $L^{2l+1}_{n-l-1}( \frac{2r}{n} )$: Spezifischer Zustand, Laguerre-Polynome. 
+\end{itemize}
+
+Quantentahlen:
+\begin{itemize}
+	\item $n=1,2,...$: Hauptquantenzahlen
+	\item $l=0,1...n-1$: Drehimpulsquantenzahl
+	\item $m=-l, -l+1...0, 1...l$: Magnetische Quantenzahl
+\end{itemize}
+
+\subsubsection{Drehimpulsbarriere}\label{sec:drehimpulsbarriere} % (fold)
+Im $\hH$, sphärische Koordinaten gibt es einen Term: \\ 
+\[
+	\frac{l(l+1)}{2\mu r^2} 
+\]
+Dieses Term ist wie ein starkes positives Potential, das bei $r\rightarrow 0$ "explodiert" und verhindert, dass ein Teilchen sich radial dem Zentrum nähert. Dominiert (im Vergleich zum Coulombpotential) bei kleinen r.
+
+\[
+	\left(\underbrace{-\frac{1}{2r^2}\partial_rr^2\partial_r}_{\Delta_r} +  \frac{l(l+1)}{2r^2}-\underbrace{\frac{1}{r}}_{\text{Vernachlässigt bei kleinen r}}\right)r^l
+\]
+
+$r^l$ stellt sicher, dass die Wellenfunktion bei steigendem Drehimpuls $l$ in der Nähe vom Ursprung immer flacher wird.
+% subsubsection Drehimpulsbarriere (end)
+\subsubsection{Laguerre-Polynome}\label{sec:laguerre_polynome} % (fold)
+
+\[
+	\int_{0}^{\infty}dr r^\alpha e^{-r} L^{(\alpha)}_n(r) L^{(\alpha)}_{n'}(r) = \delta_{nn'}N_n
+\]
+
+\underline{Achtung!} in $\Psi_{mln}$: $L^{2n+1}_{n-l-1}( \frac{2r}{n} )$
+
+\begin{itemize}
+	\item $L_0^{(k)}(x) = 1 $
+	\item $L_1^{(k)}(x) = -x + k + 1$
+	\item $L_2^{(k)}(x) = \frac{1}{2}\left( x^2 - 2(k+2)x + (k+1)(k+2) \right)$
+	\item Rekursionsformel:
+		\[
+			(n+1)L^{(k)}_{n+1}(x) = (2n+1 + k - x)L^{k}_n(x) -(n+1)L^k_{n-1}(x)
+		\]
+\end{itemize}
+
+% subsubsection Laguerre-Polynome (end)
+\subsection{Eigenenergien des Wasserstoffatoms}\label{sub:eigenenergien_des_wasserstoffatoms} % (fold)
+
+\begin{enumerate}
+	\item Nachweisen, dass $\Psi_{mln}(r)$ Eigenfunktionen v. $\hH$ sind
+	\item Exponentielle Verhalten $e^{-r/n}$:\\
+		Allgemein Dämpfung: $e^{-\kappa r}$. $\kappa = \sqrt{2E_Bm}$ (für endl. Pottopf)\\ 
+		$\kappa= \frac{1}{n} = \sqrt{2E_B}$, oder $\frac{1}{2n^2} = E_B$ ($E_B$ ist die Energie, vom n-ten Energieniveau bis zum "Nullpunkt(für r groß) der Energie" im Fall eines H-Atoms $ \implies E_B = -E_n$).\\ 
+		\[
+			E_n = -\frac{1}{2n^2}(a.u.) = -\frac{1}{n^2}\times 27.211 eV/2 = \frac{1}{n^2}13.6eV = \frac{1}{n^2} \times 1Ry
+		\]
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+% subsection Eigenenergien des Wasserstoffatoms (end)
+
+\subsection{Skalierung mit der Kernladungszahl z}\label{sub:} % (fold)
+
+Stellt man sich ein anderes Atom vor, das ein stark geladenes Ion ist mit Kernladung $ze$, wo alle Elektronen bis auf ein entfernt sind:
+
+\begin{equation}
+	\hH = -\frac{1}{2}\Delta - \frac{z}{r} \;\;\; \text{ In SI: } e^2 \rightarrow ze^2
+\end{equation}
+
+\underline{Skalierung } $ r\rightarrow s = zr $:
+\[
+	H_z = -z^2 \frac{1}{2}\Delta_s - z^2 \frac{1}{s} = z^2 (-\frac{1}{2}\Delta_s -\frac{1}{s} )
+\]
+
+Bedeutung:
+\begin{itemize}
+	\item Größe des Systems: $s\propto 1 \implies r \approx \frac{1}{z}$
+	\item Energie: $\propto \frac{1}{2} z^2$
+	\item Geschwindigkeit: $zv_0$ im Vergleich H-Atom. Also für He-Atom: $v_0 \approx \frac{1}{13.7}c$, was an die Grenzen der nicht-relativistischen Physik drangeht.
+\end{itemize}
+
+% subsection  (end)
+\subsection{Besonderheiten des Coulomb-Potentials}\label{sub:besonderheiten_des_coulomb_potentials} % (fold)
+
+\subsubsection{Singularität bei $r=0$} 
+
+Warum stürzt das Elektron nicht in die Singularität? 
+
+$\implies$ \textbf{Unschärferelation}: "Kosten" der kinetischen Energie bei Konzentration nahe $r=0$ steigen stärker als "Gewinn" an potentieller Energie. 
+\[
+	\Psi_\lambda(r) = \Psi(\lambda r)\lambda^{3/2}; \;\;\; \lambda^3/2 \text{ wegen Normerhaltung}
+\]
+
+Diese zwei Wellenfunktionen $\Psi_\lambda$ und $\Psi$ sind gleich, außer $\Psi_\lambda$ stark um Ursprung konzentriert ist. 
+
+Dann:
+\begin{itemize}
+	\item Kinetische Energie: $\braket{\Psi_\lambda \mid -\frac{1}{2}\Delta \mid \Psi_\lambda } = \lambda^2 \braket{\Psi \mid -\frac{1}{2}\Delta \mid \Psi }$. Kinetische Energie wächst mit $\lambda^2$
+	\item Potentielle Energie: $\braket{\Psi_\lambda \mid -\frac{1}{r} \mid \Psi_\lambda } = \lambda \braket{\Psi \mid -\frac{1}{r} \mid \Psi }$. Kinetische Energie gewinnt
+\end{itemize}
+
+
+\subsubsection{Coulombpotential: Integration von $r_0$ bis $\infty$}
+
+\[
+	\int_{r_0}^{R} dr \frac{1}{r} = log(R) - log(r_0)
+\]
+Divergiert für $R\rightarrow\infty$.\\
+Vergleiche ($ \epsilon > 0 $):
+\[
+	\int_{r_0}^{R} \frac{1}{r^{1+\epsilon}} = R^{-\epsilon} - r_0^{-\epsilon}
+\]
+Konvergiert: $\rightarrow 0 $ für $R\rightarrow \infty$.
+
+\vspace{10pt}
+
+Unendliche Reichweite des Coulombpotentials $\implies$ unendlich viele gebundene Zustände:
+Volumen des klassischen Phasenraums für $\hH(\vec{r}, \vec{p}) = -\frac{1}{2}\vec{p}^2 - \frac{1}{\left\lvert \vec{r} \right\rvert} < 0$
+Volumen, wo diese Bediengung erfüllt ist, ist unendlich. ???
+
+\subsubsection{Entartung der Energien}
+
+Die Energieeigenwerte $E_n$ hängen nur von $n$ ab und nicht von $m$ - gilt für jedes Rotationssymmetrisches System. Auch nicht von $l$, obwohl $l$ in der Gleichung (4) vorkommt. Dies ist also einer Symmetrie$\iff$Erhaltungsgröße zuzuschreiben: 
+\begin{center}
+	\underline{\textbf{Laplace-Runge-Lenz-Vektor}}
+\end{center}
+\subsection{Grenzen des Coulombpotentials}
+\begin{itemize}
+	\item Relativistische Korrekturen
+	\item Spin-Bahn Kopplung: $e^-$ hat magnetisches Moment. Kreisende Ladung erzeugt magnetisches Moment. Dies führt zu einer Kraft
+	\item Das Kern hat auch ein Magnetfeld, das mit dem magnetischen Moment des Elektrons wechselwirkt
+	\item Äußere Felder: Stark-Effekt und Zeeman-Effekt
+\end{itemize}
+
+
+
+
+
+% subsection Besonderheiten des Coulomb-Potentials (end)
+
+
+
+
+% section Qualitative Diskussion (end)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
+

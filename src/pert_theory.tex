@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{framed}
+\usepackage{bbm}
+\usepackage{dsfont}
+\usepackage{upgreek}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage{fancybox}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{Gray}{gray}{0.85}
+\definecolor{nice_black}{HTML}{282828}
+\definecolor{nice_white}{HTML}{FBF1C7}
+\DeclareMathOperator*{\SumInt}{%
+	\mathchoice%
+    {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+
+\definecolor{Gray}{gray}{0.85}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\parit}{\mathcal{S}}
+\newcommand{\KHilb}{\mathcal{K}}
+\newcommand{\1}{\mathds{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\hH}{\hat{H}}
+\newcommand{\hP}{\hat{P}}
+\newcommand{\hX}{\hat{X}}
+\newcommand{\hY}{\hat{Y}}
+\newcommand{\hZ}{\hat{Z}}
+\newcommand{\hL}{\hat{L}}
+\newcommand{\On}{\mathcal{O}}
+\newcommand{\Ec}{\mathcal{E}}
+
+\newcommand{\obox}{\ovalbox}
+
+\pagecolor{nice_black}
+\color{nice_white}
+
+\title{Perturbation Theory}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+\cornersize{.2}
+
+\maketitle
+Consider the following Hamiltonian:
+\begin{equation}
+	\hH_\lambda = \hH_0 + \lambda\hat{V}
+\end{equation}
+Where:
+\begin{itemize}
+	\item $\hH_\lambda$ is unknown. 
+	\item $\hH_0$ is known (Spectral style decompisition): $\ket{\phi^0_n}, E_n^0$
+	\item $\lambda\hat{V}$ is some small correction to the potential field
+\end{itemize}
+Inhalt:
+\begin{itemize}
+	\item Entwicklung bis $\lambda^2$
+	\item 2-Niveau System
+	\item Quadratischer Stark-Effekt
+\end{itemize}
+Eigenwerte von $\hH_\lambda$ (gesucht) idealerweise:
+\[
+	E_n(\lambda) = E_n^{(0)} + \displaystyle\sum_{k=1}^{\infty}\lambda^k E^{(k)}_n
+\]
+Entsprechend für die Eigenvektoren:
+\[
+	\ket{\phi_n(\lambda)} = \ket{\phi_n^{(0)}} + \displaystyle\sum_{k=1}^{\infty}\lambda^k \ket{\phi_n^{(k)}}
+\]
+Beispiele:
+\begin{enumerate}
+	\item Spin-Bahn-Kopplung (H-Atom):
+		\[
+			\lambda\hat{V} = \alpha^2c_{ls}\frac{1}{r^3}; \;\;\; \lambda=\frac{1}{137}
+		\]
+	\item Relativistische Korrekturen: 
+		\[
+			\lambda\hat{V} = -\frac{1}{8m_e^2c^2}\hat{P}^4 = -\frac{\lambda^2}{8}\hat{P}^4
+		\]
+	\item Stark-Effekt: (homogenes elektrisches Feld)
+		\[
+			\lambda\hat{V} \propto \vec{\epsilon}\cdot \vec{r}
+		\]
+\end{enumerate}
+
+\newpage
+\section{Zwei-Niveau System}\label{sec:zwei_niveau_system} % (fold)
+\subsection{Diagonalization of a 2x2 Matrix by rotation}\label{sub:diagonalization_of_a_x_matrix_by_rotation} % (fold)
+
+% subsection Diagonalization of a 2x2 Matrix by rotation (end)
+Nur zwei Eigenvektoren sind relevant: $\ket{\phi_1}$ un $\ket{\phi_2}$
+$\implies$ Darstellung durch 2x2 Matrizen (auf $\C^2$):
+\[
+	\ket{\Psi} = \ket{\phi_1}c_1 + \ket{\phi_2}c_2
+\]
+Irgendein Operator $\hat{A}$, das darauf angewendet wird:
+\[
+	\hat{A}\ket{\Psi} = \hat{A}\ket{\phi_1}c_1 + \hat{A}\ket{\phi_2}c_2=\ket{\phi} = \ket{\phi_1}d_1 + \ket{\phi_2}d_2
+\]
+Schließen von links mittels $\bra{\phi_1}$ und $\bra{\phi_2}$:
+\begin{itemize}
+	\item $\braket{\phi_1 \mid \hat{A} \mid \phi_1 }c_1 + \braket{\phi_1 \mid \hat{A} \mid \phi_2 }c_2 = d_1$
+	\item $\braket{\phi_2 \mid \hat{A} \mid \phi_1 }c_1 + \braket{\phi_2 \mid \hat{A} \mid \phi_2 }c_2 = d_2$
+\end{itemize}
+
+To simplify further transformations, we use the following statement:
+
+\underline{Every hermitian operator can be represented in the following form:}
+\[
+	\hat{A} = a_0\1 + \vec{a}\cdot \vec{\sigma}
+\]
+\[
+	\vec{\sigma}= 
+	\begin{pmatrix}
+		\sigma_x\\ 
+		\sigma_y \\ 
+		\sigma_z
+	\end{pmatrix}
+	= 
+	\left(
+		\begin{pmatrix}
+			0&1\\ 
+			1&0
+		\end{pmatrix}
+		,
+		\begin{pmatrix}
+			0&-i\\ 
+			i&0
+		\end{pmatrix}
+		,
+		\begin{pmatrix}
+			1&0\\ 
+			0&-1
+		\end{pmatrix}
+	\right)^T
+\]
+
+Der Grund dafür ist, dass Identitätmatrix zusammen mit Pauli-Matrizen eine Basis der hermiteschen 2x2 Matrizen
+
+Man kann also schreiben:
+\[
+	\hH = a_0\1 + \vec{a}\cdot\vec{\sigma}
+\]
+Man kann zunächst $a_0\1$ ignorieren und fokusieren sich auf $\hH' = \vec{a}\cdot\vec{\sigma}$:
+\begin{enumerate}
+	\item wir schreiben $\hH'$ um mit $\vec{a}$ in folgender Form: $\vec{a} = a\hat{n}$ mit $a = \left\lvert a \right\rvert$ und:
+		\[
+			\hat{n} = (\sin{\theta}\cos{\phi}, \; \sin{\theta}\sin{\phi}, \; \cos{\theta})
+		\]
+		Dies ist immer möglich, da die sphärischen Koordinaten jedes $\R^3$ vektor darstellen lassen.
+	\item Nun definieren wir einen Rotationsoperator $\hat{U}(\theta, \phi)$:
+		\[
+			\hat{U}(\theta, \phi) = e^{-\frac{i}{2}\phi\sigma_z}e^{-\frac{i}{2}\theta\sigma_y}
+		\]
+		Dieses unitäre Operator rotiert und skaliert $\hat{n}$ so, dass es parallel zur z-Achse steht
+\end{enumerate}
+\begin{center}
+	\textbf{\underline{TO BE FINISHED}}
+\end{center}
+
+\newpage
+\subsection{Perturbation Theory for 2x2 Matrix}\label{sub:perturbation_theory_for_x_matrix} % (fold)
+
+Hat man ein System, für das man die spektrale Darstellung weiß, so lassen sich die Eigenwerte des gestörten Systems auf die beschriebene Weise berechnen:
+
+\begin{enumerate}
+	\item Finde Matrixdarstellungen von $\hH_0$ und $\lambda\hat{V}$ in Spektraldarstellung von $\hH_0$:
+		\[
+			\hH_0 = 
+			\begin{pmatrix}
+				E_1^{(0)} & 0 \\ 
+				0 & E_2^{(0)}
+			\end{pmatrix}
+			\;\;\;\;\;\;
+			\lambda\hat{V}= 
+			\begin{pmatrix}
+				D_1&\overline{C}\\C&D_2
+			\end{pmatrix}
+		\]
+	\item Verwende die Standardmethode zum Finden der Eigenwerte einer 2x2-Matrix:
+
+		\begin{equation}
+		    \begin{split}
+				\left\lvert \hH \right\rvert &= \left\lvert \hH - \1 E_\pm \right\rvert =
+			\begin{vmatrix}
+				E_1^{(0)} + \lambda D_1 - E_\pm & \lambda\overline{C} \\ 
+				\lambda C & E_2^{(0)} + \lambda D_2 - E_\pm 
+			\end{vmatrix}\\
+											 &=	(E_1^{(0)} + \lambda D_1 - E_\pm)(E_2^{(0)} + \lambda D_2 - E_\pm ) - \lambda^2 \left\lvert C \right\rvert^2 \\ 
+											 &\implies E_\pm = \displaystyle\frac{1}{2} \left( E_1^{(0)} + \lambda D_1 + E_2^{(0)} + \lambda D_2 \right)\\ 
+											 &\pm \sqrt{ \displaystyle\frac{1}{4}\left( E_1^{(0)} + \lambda D_1 - E_2^{(0)} - \lambda D_2  \right)^2 + \lambda^2 \left\lvert C \right\rvert^2 }
+		    \end{split}
+		\end{equation}
+	\item Entwickeln nach $\lambda$ unter Annahme, dass $\lambda$ klein ist:
+
+		Sei $\delta = D_1 - D_2$ und $\epsilon = E_1 - E_2$
+		\[
+			\sqrt{\displaystyle\frac{1}{4} \left( \epsilon + \lambda\delta \right)^2 + \lambda^2 \left\lvert C \right\rvert^2} \rightarrow \frac{1}{2} (\epsilon + \lambda\delta) \left( 1 + \frac{1}{2} \frac{4\lambda^2}{(\epsilon + \lambda\delta)^2} \right) \;\;\; \text{Wegen } \sqrt{1+x} \approx 1+\frac{1}{2}x
+		\]
+		\[
+			\approx \frac{1}{2} \left( E_1-E_2 + \lambda D_1 - \lambda D_2 \right) + \On(\lambda^2)
+		\]
+	\item Stecke das approximierte Wurzel in Schritt 2: 
+		\[
+			E_\pm = \displaystyle\frac{1}{2} \left( E_1^{(0)} + \lambda D_1 + E_2^{(0)} + \lambda D_2 \right) \pm \frac{1}{2} \left( E_1-E_2 + \lambda D_1 - \lambda D_2 \right) =
+		\]
+\end{enumerate}
+
+Also: 
+\begin{equation}
+	\boxed{E_n = E_n^{(0)} + \lambda D_n + \On(\lambda^2) \;\;\;\;\; \lambda = 1,2}
+\end{equation}
+
+\subsubsection{Korrekturen der ersten Ordnung}
+\begin{equation}
+	E_n^{(1)} = \braket{\phi_n^{(0)} \mid \hat{V} \mid \phi_n^{(0)} } = D_n
+\end{equation}
+
+\underline{Gültigkeit hängt von Energiedifferenz $ \left\lvert E_n^{(0)} - E_m^{(0)} \right\rvert $ ab}: 
+\begin{itemize}
+	\item $D_n << E_n^{(0)}$ genügt nicht!!!
+	\item Stattdessen: 
+		\[
+			\epsilon \stackrel{!}{>>} \lambda\delta
+		\]	
+		\newpage
+	\item Anderenfalls (ohne diese Bedingung) könnte sein: 
+		\[
+			\epsilon + \lambda\delta = 0
+		\]
+		Dann exakte Lösung wäre: 
+		\[
+			E_\pm = E_1^{(0)} +\lambda D_2 + \lambda \left\lvert C \right\rvert
+		\]
+		Und nach Störungsformel (3) müsste sein:  
+		\[
+			E_+ = E_- = E_1^{(0)} + \lambda D_1 = E_2 + \lambda D_2
+		\]
+		\textbf{\underline{FALSCH!!! Also auf Energieabstände achten}}
+\end{itemize}
+
+\subsubsection{Zweite Ordnung}\label{sec:zweite_ordnung} % (fold)
+
+
+\[
+	E_n^{(2)}: E_n(\lambda) \approx E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)}
+\]
+
+Entwickeln $\sqrt{\frac{1}{4} \left( \epsilon + \lambda\delta \right)^2 +\lambda^2 \left\lvert C \right\rvert^2 }$:
+
+\[
+	\sqrt{\frac{1}{4} \left( \epsilon + \lambda\delta \right)^2 +\lambda^2 \left\lvert C \right\rvert^2 } \approx \frac{1}{2}(\epsilon + \lambda\delta)\left( 1 + \frac{2\lambda^2 \left\lvert C \right\rvert^2}{(\epsilon + \lambda\delta)^2} \right)
+\]
+\[
+	\implies \On (\lambda^2) = \lambda^2 \left\lvert C \right\rvert^2 \epsilon \cdot \frac{1}{\epsilon^2} = \lambda^2 \frac{\left\lvert C \right\rvert^2}{\epsilon} + \On (\lambda^3)
+\]
+Und: $C = \braket{\phi_1^{(0)} \mid \hat{V} \mid \phi_2^{(0)} }$, also:
+\begin{equation}
+	\boxed{ E_n^{(2)} = \displaystyle\frac{ \braket{\phi_n^{(0)} \mid \hat{V} \mid \phi_m^{(0)} } \braket{\phi_m^{(0)} \mid \hat{V} \mid \phi_n^{(0)} } }{E_n - E_m} } \;\;\;\; \text{ Für } n\neq m
+\end{equation}
+
+
+Wichtig: die zweite Korrektur des Grundzustands ist negativ wegen $E_2 > E_1$, also:
+\[
+	E_1^{(2)} = \displaystyle\frac{C\overline{C} \ge 0}{E_1 - E_2 < 0} < 0
+\]
+% subsubsection Zweite Ordnung (end)
+
+\subsubsection{Korrektur 1er Ordnung zum Eigenvektor }\label{sub:korrektur_er_ordnung_zum_eigenvektor_} % (fold)
+
+Vorgehen für $\ket{\phi_n^{(1)}}$: 
+\begin{enumerate}
+	\item Eigenvektoren für 2x2 Matrix nach $\lambda$ entwickeln ($\hH_0 + \lambda \hat{V}$)
+		\begin{equation}
+			\boxed{\ket{\phi_n^{(1)}} = \displaystyle\frac{ \ket{\phi_m^{(0)}} \braket{\phi_m^{(m)} \mid \hat{V} \mid \phi_n^{(0)} } }{E_n^{(0)}- E_m^{(0)}}}
+		\end{equation}
+\end{enumerate}
+
+\underline{Beachte:}
+\[
+	\braket{\phi_1^{0} \mid \phi_2^{0} } = 0
+\]
+"Faustregel zum Merken des ket-vektors in der Formel (6)" \\ 
+\underline{Außerdem: Korrektur ist Orthogonal zum ursprunglichen Vektor}
+\underline{Normerhaltung} $\implies \braket{\phi_n^{(0)} \mid \phi_n^{(1)}} = 0$
+
+% subsection Korrektur 1er Ordnung zum Eigenvektor  (end)
+
+
+
+
+
+% subsection Perturbation Theory for 2x2 Matrix (end)
+
+% section Zwei-Niveau System (end)
+
+\newpage
+
+\section{General nen-degenerate case ($\infty$-dim included)}\label{sub:general_nen_degenerate_case} % (fold)
+
+Analog zu 2D für nicht entarteten Teil des Spektrums:
+\begin{equation}
+    \begin{split}
+		E_n(\lambda) &\approx E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)} + \On(\lambda^3)\\ 
+		\ket{\phi_n}(\lambda) &\approx \ket{\phi_n^{(0)}} + \lambda\ket{\phi_n^{(1)}}
+    \end{split}
+\end{equation}
+Wobei: 
+\begin{equation}
+    \begin{split}
+		E_n^{(1)} &= \braket{\phi_n^{(0)} \mid \hat{V} \mid \phi_n^{(0)} }\\ 
+		E_n^{(2)} &= \displaystyle\sum_{m\neq n} \displaystyle\frac{\left\lvert V_{mn} \right\rvert^2 }{E_n^{(0)} - E_m^{(0)}} + \int_{\sigma_c(\hH)} dE \displaystyle\frac{\left\lvert V_{En} \right\rvert^2 }{E_n^{(0)} - E}\\ 
+		\ket{\phi_n^{(1)}} &= \displaystyle\sum_{m\neq n} \ket{\phi_m^{(0)}} \displaystyle\frac{ V_{mn} }{E_n^{(0)} - E_m^{(0)}} + \int_{\sigma_c(\hH)} dE \ket{\phi_E^{(0)}} \displaystyle\frac{ V_{En} }{E_n^{(0)} - E}
+    \end{split}
+\end{equation}
+Matrixelemente sind:
+\begin{itemize}
+	\item $V_{mn} = \braket{\phi_{m}^{(0)} \mid \hat{V} \mid \phi_n^{(0)} }$
+	\item $V_{En} = \braket{\phi_E^{(0)} \mid \hat{V} \mid \phi_n^{(0)} }$
+\end{itemize}
+
+% subsection General nen-degenerate case (end)
+\subsection{Remarks}\label{sub:remarks} % (fold)
+
+\begin{itemize}
+	\item Dies ist keine Allgemeine Methode, die immer anwendbar ist. Das Anwendbarkeitsbereich ist definiert durch die Energieskala $E_m - E_n$ und "State coupling" $V_{mn}$. Also nicht nur dadurch, dass $\lambda$ klein ist. 
+	
+	\item Wieso scheitert die Formel im Fall einer Entartung der Energien?\\ 
+		Solche Entartung bedeutet ja, dass es meherere Zustände gibt mit demselben Energieeigenwert. In diesem Fall werden die unteren zwei Formeln in (8) singulär. Dies ist auch physikalisch sinnvoll: Wenn es keine Möglichkeit gibt, zwei Eigenzustände durch Energie zu unterscheiden, lässt sich die Korrektur nicht sinnvoll ausrechnen, da die beiden Eigenzustände im Allgemeinen unterschiedlich auf die Störung reagieren. 
+
+\end{itemize}
+
+% subsection Remarks (end)
+
+\section{Quadratischer Stark-Effekt}\label{sec:quandratischer_stark_effekt} % (fold)
+Für ein Elektron in einem Homogenen elektrischen Feld $\vec{\Ec}$: 
+\begin{equation}
+	\hH = \hH_0 - \vec{\Ec} \cdot \vec{r}
+\end{equation}
+\underline{WICHTIG:} Wir definieren das Störungspotential relativ zu einem bestimmten Koordinatensystem. In diesem Fall, ist es günstig, das Potentialnullpunkt "in den Kern" zu setzen. Im Grunde definieren wir eine Fläche, die den Kern als Nullpunkt enthält. 
+
+Dies ist erlaubt, weil eine konstante energetische Verschiebung keinen Einfluss auf das system hat: e.g.: $\partial_t \hH = \partial_t (\hH + V_0)$. 
+\hrule 
+\vspace{10pt}
+\noindent\underline{Physik:} Man sieht, dass in der naiiven Vorstellung des Elektrons eines H-Atoms als Teilchen im Falle, dass $z=0$ ist, das Störungspotential gleich 0 ist. Aber da die erste Korrektur als Erwartungswert von der $z$-Koordinate einer Distribution formuliert ist, ist die erste Korrektur sowieso null wegen der sphärischen Symmetrie des Grundzustands. 
+
+\subsection{Konkret}
+\subsubsection{Erste Ordnung}
+\begin{itemize}
+	\item Man wählt das Koordinatensystem so, dass $\vec{\Ec}$ parallel zur z-Achse steht: 
+\[
+	\vec{\Ec} = 
+	\begin{pmatrix}
+		0\\ 
+		0\\ 
+		\Ec
+	\end{pmatrix}
+\]
+	\item Wähle den Grundzustand eines Elektrons $\ket{\phi_{100}^{(0)}} = \ket{\phi_{1s}^{(0)}}$
+	\item Die erste Korrektur ist dann nach (8):
+		\begin{equation}
+			\begin{split}
+				E_0 &= \braket{\phi_{100}^{(0)} \mid \vec{\Ec} \cdot \vec{r} = \Ec z \mid  \phi_{100}^{(0)}} = \Ec \int_{0}^{2\pi}d\phi\int_{-1}^{1}d\eta \underbrace{r\eta}_z \left\lvert \Upsilon_{00}(\phi, \eta) \right\rvert^2 \int_{0}^{\infty} dr r^2 \left\lvert R_{00}(r) \right\rvert^2 \\ 
+					&= \Ec \int_{0}^{2\pi}d\phi\int_{-1}^{1}d\eta \eta \left\lvert \Upsilon_{00}(\phi, \eta) \right\rvert^2 \int_{0}^{\infty} dr r^3 \left\lvert R_{00}(r) \right\rvert^2 = 0 \\
+					&= \Ec R \int_{0}^{2\pi}d\phi \int_{-1}^{1} d\eta\eta \left( \displaystyle\frac{1}{\sqrt{4\pi}} \right)^2 = \displaystyle\frac{1}{2}\pi\Ec R \int_{-1}^{1}d\eta\eta = \displaystyle\frac{1}{4} \pi\eta R \left[ \eta^2 \right]_{-1}^1 = 0
+			\end{split} 
+		\end{equation}
+
+	\item Dieses Ergebnis entspricht der qualitativen Analyse oben.
+\end{itemize}
+
+\subsubsection{Zweite Ordnung}
+
+\begin{itemize}
+	\item Ersetze die Ungestörten Eigenfunktionen $\ket{\phi_{n_im_il_i}^{(0)}}$ durch $\ket{i}$ oder für $\sigma_c: \ket{E}$
+	\item Wende die Formel für die zweite Korrektur aus (8) an: 
+		\[
+			E_1^{(2)} = \Ec^2 \left(\displaystyle\sum_{i>2} \displaystyle\frac{ \overbrace{\braket{i \mid z \mid 1} \braket{1 \mid z \mid i }}^{=\left\lvert C \right\rvert^2 > 0} }{E_1-E_i} + \int dE \displaystyle\frac{\braket{E \mid z \mid 1} \braket{1 \mid z \mid E } }{E_1-E} \right)
+		\]
+	\item Man sieht, dass die zweite Korrektur von allen gebundenen Zuständen abhängt. Mit einigen Ansätzen lässt sich dies genauer lösen, aber in diesem Fall wollen wir nur die Ordnung der Korrektur finden. Es könnte genügen zu sagen, dass je mehr Eigenzustände man in der Summe und unter dem Integral betrachtet, desto größer wird der Wert von $E_1^{(2)}$. Gleichzeitig divergiert die Reihe $\displaystyle\frac{1}{E_1-E_i}$. Also jedes nachfolgende Summand wird immer kleiner. In erster Näherung genügt nur $E_1 - E_2$ zu betrachten
+
+		\underline{Nur im Nenner!!!}
+	\item Berechne:
+		\begin{equation}
+		    \begin{split}
+				-E_1^{(2)} &< \displaystyle\frac{\Ec^2}{E_2-E_1} \left[ \SumInt_{\sigma(\hH_0)}dE \braket{1 \mid z \mid E } \braket{E \mid z \mid 1 } - \braket{1 \mid z \mid 1} \braket{1 \mid z \mid 1 } \right]\\ 
+						   &= \displaystyle\frac{\Ec^2}{E_2 -E_1} \braket{1 \mid z^2 \mid 1 } \;\;\;\; \left( \SumInt_\sigma(\hH_0) dE \ket{E}\bra{E} = \1; \;\;\; \braket{1 \mid z \mid 1 }^2 = 0 \right) \\ 
+						   &\approx \Ec^2 \cdot 2.66
+		    \end{split}
+		\end{equation}	
+\item Der tatsächliche Wert liegt bei $E_1^{(2)} = \Ec^2 \cdot 2.25$
+\end{itemize}
+
+\newpage
+
+\section{Entarter Fall}
+
+Ein ungestörter Hamiltonian nimmt eine Diagonalform im Fall einer Entartung an: 
+\[
+	\hH = 
+	\begin{pmatrix}
+		E^0 & 0\\ 
+		0&E^0
+	\end{pmatrix}
+	+ \lambda
+	\begin{pmatrix}
+		D_1 & \overline{C} \\ 
+		C & D_2
+	\end{pmatrix}
+	= E_0\1 + \hat{V}
+\]
+Die Lösung ist in diesem Fall trivial: 
+\begin{itemize}
+	\item Man findet eine unitäre Transformation, die $\hat{V}$ diagonalisiert. Sie hat keinen Einfluss auf $\1$ multipliziert mit einem Skalar: 
+		\[
+	\hat{U}\hH\hat{U}^\dagger = 
+	\begin{pmatrix}
+		E^0 & 0\\ 
+		0&E^0
+	\end{pmatrix}
+	+ \lambda
+	\begin{pmatrix}
+		V_1 & 0 \\ 
+		0 & V_2
+	\end{pmatrix}
+		\]
+	\item Die Eigenvektoren sind dann schlicht die Eigenvektoren (Spaltenvektoren von $\hat{U}$) dieses Hamiltonians zu entsprechenden Eigenwerten
+\end{itemize}
+\subsection{Allgemeine Form}
+Im Allgemeinen enthält $\sigma(\hH_0)$ weitere $E_m^{(0)} \neq E^{(0)}$.
+\begin{itemize}
+	\item Entartung N-Fach, $N \ge 2$
+	\item Entartete Zustände: $\hH_0 \ket{\phi_\nu^{(0)}} = E_*^{0} \ket{\phi_\nu}, \;\;\;\; \nu = 1\dots N$
+\end{itemize}
+
+Die vorhin beschriebene Methode lässt sich direkt auf solche Fälle anwenden, indem man $\hH_0$ auf "entartete Blöcke" zerteilt:
+\[
+	\hH = 
+	\begin{pmatrix}
+		E_*^0 & 0 & \cdots \\ 
+		0&E_*^0 & \cdots \\ 
+		\vdots&\vdots& \ddots
+	\end{pmatrix}
+	+ \lambda
+	\begin{pmatrix}
+		V_{11} & V_{12} & \cdots \\ 
+		V_{21} & V_{22} & \cdots \\ 
+		\vdots & \vdots & \ddots
+	\end{pmatrix}
+\]
+Wobei wie zuvor: $ V_{lm} = \braket{\phi_{l}^{(0)} \mid \hat{V} \mid \phi_{m}^{(0)} } $ \\ 
+Danach diagonalisiert man $\hat{V}$ und bekommt direkt die Eigenvektoren und Eigenverte des gestörten Hamiltonians \underline{für ein bestimmtes $E_*$}:
+\begin{equation}
+    \begin{split}
+		E_\nu^{(1)} &= E_*^{(0)} + \lambda V_\nu^*\\ 
+		\ket{\phi_\nu^{(1)}} &= \displaystyle\sum_{\kappa=1}^{N} \ket{\phi_\kappa^{(0)}} U_{\kappa\nu}
+    \end{split}
+\end{equation}
+In der zweiten Gleichung muss man beachten, dass die Eigenvektoren von der Koordinatensystem abhängen. Dies ist die abstrakteste Form. 
+
+
+\newpage
+\subsection{Linearer Stark-Effekt}
+
+Verschiebung der Entarteten Spektrallinien des H-Atoms: 
+\begin{center}
+	$\Psi_{nlm}$ mit $n=2$ ist 4-fach entartet ($l=0, m=0; \;\;\; l=1, m=-1,0,1$)
+\end{center}
+
+\[
+	\Psi_{200} = \Upsilon_0^0(\phi, \eta) L_1^1(r)e^{-r/n}/Norm = \ket{\Upsilon_0^0} \otimes \ket{R_{00}}
+\]
+\[
+	\Psi_{210} = \Upsilon_1^0(\phi, \eta)r L_0^3(r)e^{-r/n}/Norm = \ket{\Upsilon_1^0} \otimes \ket{R_{21}}
+\]
+\[
+	\Psi_{21\pm 1} = \Upsilon_1^{\pm1}(\phi, \eta)r L_0^3(r)e^{-r/n}/Norm = \ket{\Upsilon_{\pm 1}^1} \otimes \ket{R_{21}}
+\]
+
+Nun für das Potential:
+\[
+	\lambda\hat{V} = \vec{\Ec}\cdot \vec{r} \stackrel{o.B.d.A}{=} \Ec z
+\]
+\[
+	\hat{V}_{ml, m'l'}^{(4)} = \braket{\phi_{2ml}^{(0)} \mid r\eta \mid \phi_{2m'l'}^{(0)} }
+\]
+
+Diese Gleichung lässt sich entweder als ein Integral über den ganzen Volumen der Wellenfunktionen vorstellen, oder man kann sie in Radial- und Winkelteile zerlegen und auf die folgende Weise vorstellen:
+\[
+	\braket{\phi_{2ml}^{(0)} \mid r\eta \mid \phi_{2m'l'}^{(0)} } = \braket{\Upsilon_l^m \mid \eta \mid \Upsilon_{l'}^{m'}} \braket{R_{nl} \mid r \mid R_{nl'} } = 
+	\]
+
+Dies ist eine Matrix, die einem entarteten Block des Hamiltonians entspricht. Vielen Elemnte dieser Matrix sind wegen symmetrie gleich null. Dies heißt "selection rules". Man findet außerdem, dass die einzigen $\neq 0$ Elemente bei $m=m'$ und $l=l'\pm 1$ vorkommen
+\[
+	V^{(4)} = 
+	\begin{pmatrix}
+		0 & d & 0 & 0 \\ 
+		d & 0 & 0 & 0 \\ 
+		0 & 0 & 0 & 0 \\ 
+		0 & 0 & 0 & 0 
+	\end{pmatrix}
+\]
+Eigenwerte: $ \left\{ -d, d, 0, 0 \right\} $
+ Dies kommt aus der tatsache, dass die einzigen $\neq$ Elemente die Folgenden sind:
+ \[
+	 \braket{\Upsilon_1^0 \mid \eta \mid \Upsilon_0^0 } = \int_{0}^{2\pi}d\phi \int_{-1}^{1}d\eta \left( \sqrt{\frac{3}{8\pi}} \eta \right) \eta \left( \frac{1}{4\pi} \right) = \frac{1}{\sqrt{6}}
+ \]
+Und das entsprechende r-Integral:
+\[
+	\braket{R_{21} \mid r \mid R_{20}} \implies d = 3
+\]
+\underline{Also das Energieniveau wird bei $n = 2$ in 3 Spektrallinien aufgespalten:}
+
+\begin{framed}
+	\begin{equation}
+		\begin{split}
+			E_{2,0}(\Ec) &\approx E_2^{(0)} + \Ec \times 0 = -\frac{1}{8}\\ 
+			E_{2,\pm}(\Ec) &\approx E_2^{(0)} \pm \Ec \times d = -\frac{1}{8} \pm 3\Ec 
+		\end{split}
+	\end{equation}
+\end{framed}
+
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.7\textwidth]{./lin_stark.png}
+	\end{center}
+\end{figure}
+\newpage
+\underline{Allgemeines Prinzip:}
+\begin{itemize}
+	\item 0-ter Ordnung symmetrisch $\rightarrow$ Entartung 
+	\item "Störung" bricht die Symmetrie $\rightarrow$ Entartung aufgehoben
+\end{itemize}
+
+\section{Fermi's Golden Rule (FGR)}
+Diskretzustand: $\ket{\Psi}, \;\;\;\;\; \hH_0 \ket{\Psi} = \ket{\Psi}E$\\ 
+entartet mit: \\ 
+Kontinuum: $\;\;\;\;\;\; \ket{E}, \;\;\;\;\; \hH_0 \ket{E} = \ket{E}E$\\
+Störung: $\hat{V} \implies $ Zerfall von $\ket{\Psi} \rightarrow \ket{E}$  
+
+\underline{Zerfallsbreite $\Gamma = 2\pi \left\lvert \braket{\Psi \mid \hat{V} \mid E} \right\rvert^2 $, Rate: $\displaystyle\frac{\hbar}{\Gamma}$}
+
+\end{document}

@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{color}
+\usepackage{siunitx}
+\usepackage{pdfpages}
+\usepackage{inputenc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{framed}
+\usepackage{bbm}
+\usepackage{dsfont}
+\usepackage{upgreek}
+\usepackage{matlab-prettifier}
+\usepackage{hyperref}
+\usepackage{fancybox}
+\usepackage{xfrac}
+\usepackage{tcolorbox}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor, colortbl}
+
+\definecolor{nice_orange}{HTML}{D79921}
+\definecolor{eq_black}{HTML}{32302F}
+\definecolor{tab_black}{HTML}{282828}
+\definecolor{nice_black}{HTML}{282828}
+\definecolor{nice_white}{HTML}{FBF1C7}
+\definecolor{Gray}{gray}{0.85}
+\DeclareMathOperator*{\SumInt}{%
+	\mathchoice%
+    {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+    {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+
+\definecolor{Gray}{gray}{0.85}
+\newcommand{\Lagr}{\mathcal{L}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\parit}{\mathcal{S}}
+\newcommand{\KHilb}{\mathcal{K}}
+\newcommand{\1}{\mathds{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\hH}{\hat{H}}
+\newcommand{\hh}{\hat{h}}
+\newcommand{\hP}{\hat{P}}
+\newcommand{\hX}{\hat{X}}
+\newcommand{\hY}{\hat{Y}}
+\newcommand{\hZ}{\hat{Z}}
+\newcommand{\hL}{\hat{L}}
+\newcommand{\hS}{\hat{S}}
+\newcommand{\Vcoul}{\frac{1}{\left\lvert \vra - \vrb \right\rvert}}
+\newcommand{\hPi}{\hat{\Pi}}
+\newcommand{\On}{\mathcal{O}}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\vra}{\vec{r_1}}
+\newcommand{\vrb}{\vec{r_2}}
+\newcommand{\us}{\uparrow}
+\newcommand{\ds}{\downarrow}
+
+\newcommand{\borbox}[1]{%
+	\begin{tcolorbox}[
+		colback=eq_black!95!nice_orange,
+		colframe=nice_orange!70!black,
+		coltext=nice_white,
+		colbacktitle=nice_orange!100!black,
+		fontupper=\Large\bfseries,
+		fonttitle=\centering\LARGE\bfseries,
+		title={#1}]
+	}
+\newcommand{\eorbox}{\end{tcolorbox}}
+
+\pagecolor{nice_black}
+\color{nice_white}
+\title{Heliumatom}
+\author{Ruslan Zakirov}
+\date{\today}
+
+\begin{document}
+
+\setlength{\tabcolsep}{10pt} % Default value: 6pt
+\renewcommand{\arraystretch}{1.5} % Default value: 1
+
+\maketitle
+\section{Qualitatives Bild}
+\begin{itemize}
+	\item Kern, Ladungszahl $Z = 2$
+	\item $N = Z$ Elektronen, manche schwach gebunden (Valenzelektronen)
+	\item Elektronen bewegen sich in Orbitalzuständen $\sim$ ähnlich wie bei H-Atom\\ 
+		($\sim \Upsilon_l^m$ Winkelgeschwindigkeit, $\sim $ radiale Teile)
+\end{itemize}
+
+\section{Hamiltonoperator des He-Atoms}
+\begin{itemize}
+	\item Kern unendlich schwer
+	\item 2 Elektronen im Coulombpotential des Kerns (atomare Einheiten), ohne Wechselwirkung der $e^-$:
+		\[
+			\hH_0 = \hat{h}\otimes \1 + \1 \otimes \hat{h}
+		\]
+		mit 
+		\[
+			\hh = - \displaystyle\frac{1}{2}\Delta - \displaystyle\frac{Z}{r}, \;\;\; Z=2
+		\]
+	\item Mit Abstoßung: 
+		\[
+			\hH = \hH_0 + \displaystyle\frac{1}{\left\lvert \vec{r_1} - \vec{r_2} \right\rvert} = -\displaystyle\frac{1}{2}\Delta_1 - \displaystyle\frac{Z}{r_1} - \displaystyle\frac{1}{2}\Delta_2 - \displaystyle\frac{Z}{r_2} + \displaystyle\frac{1}{\left\lvert \vec{r_1} - \vec{r_2} \right\rvert}
+		\]
+		$\Delta_i$ ist Laplace für $r_i$
+	\item Bei endlicher Kernmasse: tritt Term $\nabla_1 \nabla_2$ auf (Massenpolarisation)
+	\item Der Abstoßungsterm macht die analytische Lösung unmöglich
+\end{itemize}
+\subsection{Eigenfunktionen von He-Atom}
+\[
+	\Hilb^{(2)} = \Hilb^{(1)} \otimes \Hilb^{(1)} = L^2(d^3r_1, d^3r_2, \R^6)
+\]
+Eigenfunktionen sind: \[
+	\ket{n_1,n_2} = \ket{n_1}\ket{n_2} = \ket{n_1} \otimes \ket{n_2}
+\]
+Wobei:
+\[
+	\hh \ket{n_i} = E_{n_i} \ket{n_i}, \;\;\;\; i=1,2
+\]
+Dann:
+\[
+	\hH_0 \ket{n_1, n_2} = \ket{n_1, n_2} (E_{n_1}, E_{n_2})
+\]
+\[
+	E_n \in \left\{ -\displaystyle\frac{Z^2}{2n^2}\rvert_{n=1,2,3...} \right\} = \left\{ -2, -0.5, -0.222, ... \right\} (a.u)
+\]
+Und für das Spektrum: $\sigma_c(\hh) = \R_+$
+\newpage 
+\subsection{Entartung}
+Hier wird die Entartung noch schlimmer als im H-Atom wegen der Summe, die immer wieder auf die gleiche Zahl trifft. 
+
+\borbox{Die niedrigsten Eigenzustände von $\hH_0$:}
+\[
+\begin{array}{cc}
+	\rowcolor{tab_black}
+	\ket{n_1, l_1, m_1} \otimes \ket{n_2, l_2, m_2} & E_1 + E_2 = E^{(0)}\\
+	\hline
+	\ket{100}\ket{100} & -2-2 = -4\\
+	\rowcolor{tab_black}
+	\ket{100}\ket{200} & -2-0. = -2.5 \;\;\;\;\;(a)\\ 
+	\ket{200}\ket{100} & -0.5-2 = -2.5 \;\;\; (b)\\ 
+	\rowcolor{tab_black}
+	\ket{100}\ket{210} & -2-0.5 = -2.5 \;\;\;(c)\\ 
+	\ket{210}\ket{100} & -0.5-2 = -2.5 \;\;\;(d)\\ 
+\end{array}
+\]
+\eorbox
+\noindent
+\underline{Gründe für Entartung:}
+\begin{itemize}
+	\item Vertauschen der Elektronen: $e^-_1 \leftrightarrow e^-_2$. (a) = (b) und (c) = (d)
+	\item Drehimpulse: (a) = (c), (b) = (d)
+\end{itemize}
+\subsection{Effekt der Elektronenabstoßung}
+\begin{itemize}
+	\item Allgemeine Charakteristik der Eigenfunktionen bleibt erhalten
+	\item Abstoßung wird als "Störung" behandelt (eine massive Störung)
+	\item Energien verschiben sich stark: $-4 \rightarrow -2.9$ ($\Delta E$ is offensichtlich immer positiv) mit WW
+	\item Entartung wird aufgehoben \\ 
+		Sowohl bezüglich Vertauschen als auch bezüglich Drehimpulses
+\end{itemize}
+
+\newpage
+\subsection{Eigenzustände des He-Atoms $\prescript{s}{n}L_{l,m}$}
+
+
+\borbox{Quantenzahlen}
+\begin{itemize}
+	\item L - Drehimpuls. L = S, P, D, F = 0,1,2,3
+	\item n - Hauptquantenzahl / Anregungszustand
+	\item l, m - Drehimpuls eines $e^-$
+	\item s - Gesamtspin der $e^-$ (0 oder 1)
+\end{itemize}
+\eorbox
+Für ein Heliumatom gilt: während die Quantenzahlen n, m, l von einem $e^-$ sich ändern können, muss das andere $e^-$ im Grundzustand bleiben, damit das System gebunden bleibt.
+\begin{figure}[h]
+	\centering
+    \includegraphics[width=0.8\textwidth]{./helium.png}
+	\caption{Energieniveaus des einfach angeregten He-Atoms}
+\end{figure}
+
+
+Hier sieht man auch, dass der Grundzustand nur bei $\prescript{1}{n}S_0$ vorliegt. Dies ist genau das, was vorhin beschrieben wurde (das andere $e^-$ ist immer im Grundzustand)
+
+"Einfach angeregter Zustand"
+\newpage
+\section{Einfach und doppelt angeregte Zustände}
+\begin{itemize}
+	\item \underline{Einfach}: $n_1 = 1$ oder $n_2$. diese bleiben auch bei $e^-$-Abstoßung gebunden 
+	\item \underline{Doppelt}: Beide $n_1$ und $n_2$ sind größer als 2. $\implies$ Gesamtenergie $E_g=E_1+E_2 \ge -1$. In diesem Fall ist eine kleine Störung genug, um von diskreten Teil des Spektrums zu dem angeregten zu übergehen. In diesem Fall zerfließt der Zustand. Die Elektronenabstoßung ist stark genug, um dies zu verursachen. Deshalb sind doppelt angeregte Zustände ungebunden: 
+		\[
+			\ket{E}: \ket{1,0,0} \otimes \ket{E_c, l_c, m_c} \;\;\;\; E_c > E_g - E_1 = -1 -(-2) > 0 
+		\]
+		\[
+			\ket{\Psi}: \ket{2,0,0}\otimes \ket{2, 0, 0} \;\;\;\; E_g = -1
+		\]
+		Die Zustände sind energetisch gleich:
+		\[
+			1-2 = E_c + E_1 = E_2 + E_2 = -1
+		\]
+\end{itemize}
+
+\subsection{Zerfall durch Auger-Prozess}
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]{auger.png}
+	\end{center}
+	\caption{Scheme of the Auger decay of a doubly excited electronic state}
+\end{figure}
+Hätte man die Abstoßung vernachlässigt, wären die beiden $e^-$ auf dem gleichen energetischen Niveau geblieben, bis ein $e^-$ auf energiegünstigeren Zustabd und Energie  in Form eines Photons abgibt
+
+Stattdessen gibt er seine Energie and das andere $e^-$ ab. Da $E_2 - E_1$ so groß ist, wird das zweite Elektron ins Kontinuum "rausgestoßen"
+
+\section{Austauschsymmetrie }
+Ist in mancher Weise ähnlich der Parität. Parität bezieht sich aber auf die Symmetrie auf dem Raum $\R^3$: $\Psi(\vra, \vrb) \stackrel{\hat{\parit}}{\rightarrow} \Psi(-\vra, -\vrb)$. Während Austauschsymmetrie: $\Psi(\vra, \vrb) \stackrel{\hat{S}_{12}}{\rightarrow} \Psi(\vrb, \vra)$
+\[
+	\hH = \left( \displaystyle\sum_{i=1,2} -\displaystyle\frac{1}{2}\Delta_i - \displaystyle\frac{Z}{r_i} \right) + \displaystyle\frac{1}{\left\lvert \vec{r_1} - \vec{r_2} \right\rvert}
+\]
+Invariant unter Vertauschen $1\longleftrightarrow 2$: $\hat{S}_{12}$: $\hat{S}_{12} \Psi(\vra,\vrb) = \Psi(\vrb, \vra)$
+
+\[
+	\left[ \hH, \hat{S}_{12} \right] = 0
+\]
+Eigenwerte $S_{12} \sigma(\hat{S}_{12}) = \left\{ -1,1 \right\}$
+\subsection{Projektoren auf Eigenverte $\pm$ von $\hat{S}_{12}$}
+
+\[
+\hat{\Pi}_\pm = \displaystyle\frac{1}{2}\left( \1 \pm \hat{S}_{12} \right)
+\]
+Überprüfe: \[
+	\hat{\Pi}_{12} \stackrel{!}{=} \hat{\Pi}^2_{12} = \displaystyle\frac{1}{4}\left( \1 \underbrace{ \pm \hat{S}_{12} \pm \hat{S}_{12}}_{\pm 2\hat{S}_{12}} + \underbrace{\hat{S}^2_{12}}_{=\1} \right) = \displaystyle\frac{1}{2}\left( \1 \pm \hat{S}_{12} \right)
+\]
+\[
+	\hat{\Pi}_{\pm}\Psi(\vra, \vrb) = \displaystyle\frac{1}{2}\left( \Psi(\vra, \vrb) \pm \Psi(\vrb,\vra) \right): \;\;\; \text{Symmerisch(+)/Antisymmetrisch(-) unter } 1\leftrightarrow 2
+\]
+Dieses Operator angewendet auf eine Wellenfunktion lifert also etweder $0$ oder $\Psi(\vra, \vrb)$: 
+\begin{itemize}
+	\item Für Parahelium: $\hat{\Pi}_+\Psi(\vra, \vrb) =\displaystyle\frac{1}{2}\left( \Psi(\vra, \vrb) + \underbrace{\Psi(\vrb,\vra)}_{=\Psi(\vra, \vrb)} \right) = \Psi(\vra, \vrb)$.\\ 
+		$\hat{\Pi}_-\Psi(\vra, \vrb)$ ist entsprechend = 0
+	\item Für Orthohelium: $\hat{\Pi}_-\Psi(\vra, \vrb) =\displaystyle\frac{1}{2}\left( \Psi(\vra, \vrb) - \underbrace{\Psi(\vrb,\vra)}_{=-\Psi(\vra, \vrb)} \right) = \Psi(\vra, \vrb)$. \\ 
+		$\hat{\Pi}_+\Psi(\vra, \vrb)$ ist entsprechend = 0
+\end{itemize}
+
+Eigenfunktionen können also nach Austauschsymmetrie kategorisiert werden.\\
+Die Symmetrie/Antisymmetrie dieses Projektors unterscheidet Ortho- und Parahelium:
+\begin{itemize}
+	\item Eigenfunktionen symmetrisch $\implies$ Parahelium: $s=0$, Spin-Singlet
+	\item Eigenfunktionen antisymmetrisch $\implies$ Orthohelium: $s=3$, Spin-Triplet
+\end{itemize}
+\[
+	\hat{S}_{12}\hat{\Pi}_\pm \Psi(\vra, \vrb) = \pm \hat{\Pi_\pm}\Psi(\vra, \vrb)
+\]
+
+\subsection{Ortho- und Parahelium}
+\underline{Energiedifferenz zwischen Ortho- und Parahelium:}
+\begin{itemize}
+	\item Elektronenabstoßung $\displaystyle\frac{1}{\left\lvert \vra - \vrb \right\rvert}$ als Störung
+	Vergleiche Coulomb-Anziehung zum Kern, $-\displaystyle\frac{Z}{r_i}$
+	\item Entartete Störungstheorie mit $\hH_0 = \1 \otimes \hh + \hh \otimes \1$
+	\item Austausch-Eigenfunktionen: $\ket{l, m, \pm} := \sqrt{2}\hat{\Pi}_\pm( \ket{100}\otimes \ket{2lm} ) = \displaystyle\frac{1}{\sqrt{2}} \left[ ( \ket{100}\otimes \ket{2lm} ) \pm ( \ket{2lm}\otimes \ket{100} ) \right] $
+	\item Wir betrachten Matrixelemente ($s, s' = +, -$): 
+		\[
+			\braket{l, m, s \mid \displaystyle\frac{1}{\left\lvert \vra - \vrb \right\rvert} \mid l'm's'} = \delta_{ll'}\delta_{mm'}\delta_{ss'}V_{lms}
+		\]
+		D.h. die Matrix ist bereits diagonal wegen der vielseitiger Symmetrie: Vertauschsymmetrie + Rotationssymmetrie
+\end{itemize}
+
+\newpage
+
+Sei $\Psi_{\pm(\vra, \vrb)} = \sqrt{2}\hat{\Pi}_\pm \Psi(\vra, \vrb)$ symmetrisch/antisymmetrisch\\ 
+Verhalten von $\Psi_\pm(\vra, \vrb)$ bei $ \vra - \vrb = 0$:\\ 
+\[
+	\tilde{\Psi}_\pm(\vra + \vrb, \vra - \vrb) = \Psi_\pm(\vra, \vrb)
+\]
+\[
+	\hat{S}_{12}\tilde{\Psi}(\vra + \vrb, \vra - \vrb) = \tilde{\Psi}(\vra + \vrb, -(\vra - \vrb)) = \pm \tilde{\Psi}(\vra + \vrb, \vra - \vrb)
+\]
+Also, wenn $\vra = \vrb \implies \Psi_- = 0$ \\ 
+
+\underline{DAS HEIßT:} Symmetrische Eigenfunktionen (Para) haben Singularität, als die Zustände sich nähern. Wegen dieser Singularität "explodiert" die Energie. 
+
+Für Antisymmetrische (Ortho) Funktionen ist dies nicht der Fall: sie verschiwinden, als sie sich der Singularität nähern. 
+
+Insgesamt haben Orthostates kleinere Matrixelemente der Matrix $\hat{V}$ und sitzen somit energetisch tiefer als die Parastates
+
+\begin{center}
+	\textbf{Man kann sich dies genauso vorstellen wie in einem Potentialtopf. Antisymmetrische Funktionen sind bei x = 0 gleich null}
+\end{center}
+
+\subsection{Beiträge der Matrix}
+$\phi_1(\vra)\phi_2(\vrb) \sim \ket{100}\otimes \ket{2lm}$ im Ortsraum
+\begin{equation}
+    \begin{split}
+		&\braket{lm\pm \mid \frac{1}{\left\lvert \vra - \vrb \right\rvert} \mid lm\pm } = 2 \braket{\hat{\Pi}_\pm(\phi_1\phi_2) \mid \frac{1}{\left\lvert \vra - \vrb \right\rvert}\mid \hat{\Pi}_\pm(\phi_1\phi_2)} \\ 
+																					   &=2 \braket{\phi_1\phi_2 \mid \hPi_\pm \Vcoul \hPi_\pm  \mid \phi_1\phi_2} = 2 \braket{\phi_1\phi_2 \mid \underbrace{\Vcoul \mid\hPi_\pm}_{\text{Weil: }\left[ \hat{V}, \hPi_\pm = 0 \right] } (\phi_1\phi_2)} \\
+																					   &=\int d^3r_1 \int d^3r_2 \displaystyle\frac{\overline{\phi_1}(\vra) \overline{\phi_2}(\vrb) \phi_1(\vra)\phi_2(\vrb)}{\left\lvert \vra - \vrb \right\rvert} \;\;\;\;\; (:= V_d)\\ 
+																					   &\pm \int d^3r_1 \int d^3r_2 \displaystyle\frac{\overline{\phi_1}(\vra) \overline{\phi_2}(\vrb) \phi_1(\vrb)\phi_2(\vra)}{\left\lvert \vra - \vrb \right\rvert}\;\;\;\;\; (:= V_x)
+	\end{split}
+\end{equation}
+$V_d$ ist der direkte Beitrag: \[
+	V_d = \int d^3r_1 \int d^3r_2 \displaystyle\frac{\overline{\phi_1}(\vra) \phi_1(\vra) \overline{\phi_2(\vrb)}\phi_2(\vrb)}{\left\lvert \vra - \vrb \right\rvert} = \int d^3r_1 \int d^3r_2 \displaystyle\frac{n_1(\vra) n_2(\vra)}{\left\lvert \vra - \vrb \right\rvert}
+\]
+Wobei $n_i(\vec{r_i}) = \left\lvert \phi_i(\vec{r_i}) \right\rvert^2, i=1,2$. 
+$V_x$ ist der Austauschterm, für den es keine einfache Interpretation oder Lösung gibt. 
+\borbox{Exchange term}
+	$V_x$ is quantum in its origin. It has something to to with quantum entanglement and cannot be easily solved analytically. One of the major methods used to approximate it, is called \underline{density functional theory (DFT)}
+\eorbox
+
+\newpage
+\section{Ununterscheidbarkeit und Austauschsymmetrie (2-Teilchen System)}
+$\Psi(1,2)$ - Wellenfunktion von 2 Teilchen.\\ 
+Für eine Teilchensorte gilt (FÜR ALLE PAARE): 
+\begin{itemize}
+	\item Entweder: $\Psi(1,2) = + \Psi(2,1)$ symmetrisch under Vertauschen
+	\item Oder: $\Psi(1,2) = - \Psi(2,1)$ antisymmetrisch
+\end{itemize}
+Vorzeichen hängt vom \underline{Spin} der Teilchensorte ab.
+\subsection{Spin-Statistik-Theorem}
+\begin{itemize}
+	\item \textbf{Fermionen:} Teilchen mit $1/2$-zahligen Spin - \textbf{ANTISYMMETRISCH}\\ 
+		z.B.: Elektronen, Protonen, Neutronen, Neutrinos, manche Atome
+	\item \textbf{Bosonen:} Teilchen mit ganzzahligem Spin - \textbf{SYMMETRISCH}\\ 
+		z.B.: Photonen, Higgs-Bosone, Gluonen, manche Atome
+\end{itemize}
+Aussage zur (Anti-)Symmetrie nimmt an, dass \underline{ALLE} Eigenschaften 2-er Teilchen berücksichtigt werden. 
+
+Elektronen haben spin $\sfrac{1}{2}$: $s = \sfrac{1}{2}, \;\;\; s_z = \pm\sfrac{1}{2}, \;\;\; s_z = \uparrow \sfrac{1}{2} \;\;\; s_z = \downarrow \sfrac{1}{2} $, Also:
+\[
+	\ket{\phi} = \ket{\uparrow, \varphi} = \ket{\uparrow} \otimes \ket{\varphi(\vec{r})} = \ket{\uparrow}\ket{\varphi(\vec{r})} = \ket{+\sfrac{1}{2}} \ket{\varphi(\vec{r})}
+\]
+\subsection{Separation der Spin von Ortswellenfunktion}
+1-Teilchen Hilbertraum: $\Hilb^{(1)} = \C \otimes L^2(d^3r, \R^3)$.\\ 
+z-Komponente des Spin-Operators: $\hS_z = \begin{pmatrix} +\sfrac{1}{2} & 0 \\ 0 & -\sfrac{1}{2} \end{pmatrix} $. \\ 
+1-Teilchen Operator im Raum: $\hh = -\frac{1}{2}\Delta - \frac{2}{r}$. \\ 
+Kommutator:
+\[
+	\left[ \hS_z \otimes \1, \1 \otimes \hh \right] = 0
+\]
+
+Eigenfunktionen von $\1 \otimes \hh$: \[
+	\ket{\phi_{s,n}^{(1)}} = \ket{s}\otimes \ket{\varphi_n}
+\]
+
+Eigenfunktionen von $\hH_0^{(2)}$: 
+\[
+	\ket{\phi^{(2)}_{s_1, n_1, s_2, n_2}} = \ket{\phi_{s_1,n_1}^{(1)}} \otimes \ket{\phi_{s_2,n_2}^{(2)}} = \ket{s_1} \otimes \ket{\varphi_{n_1}} \otimes\ket{s_2} \otimes \ket{\varphi_{n_2}} 
+\]
+Notation: 
+\[
+	\ket{\phi^{(2)}_{s_1, n_1, s_2, n_2}} = \ket{s_1} \otimes \ket{s_2} \otimes \ket{\varphi_{n_1}}  \otimes \ket{\varphi_{n_2}}, \;\;\;\; s_1, s_2 \in {\uparrow, \downarrow}
+\]
+\newpage
+\subsection{Anti-symmetrische 2-Teilchenfunktionen }
+4 Eigenfunktionen des Spins: $(s_1,s_2) \in {\ket{\us\us}, \ket{\us\ds}, \ket{\ds\us}, \ket{\ds\ds}}$. 
+
+Wir konstuieren antisymmetrische $\Psi$:
+\[
+	\Psi(s_1,s_2,\vra,\vrb) = \displaystyle\frac{1}{\sqrt{2}}\left( \Phi(s_1,s_2, \vra,\vrb) - \Phi(1 \leftrightarrow 2) \right)
+\]
+Also für $\Psi$ gibt es folgende Möglichkeiten: 
+\begin{enumerate}
+	\item $s_1, s_2 = \us, \us: \; \Psi= \ket{\us}\ket{\us}\otimes \displaystyle\frac{\ket{\varphi_{n_1}} \ket{\varphi_{n_2}} -\ket{\varphi_{n_2}} \ket{\varphi_{n_1}}}{\sqrt{2}}$ 
+	\item $s_1, s_2 = \ds, \ds: \; \Psi= \ket{\ds}\ket{\ds}\otimes \displaystyle\frac{\ket{\varphi_{n_1}} \ket{\varphi_{n_2}} -\ket{\varphi_{n_2}} \ket{\varphi_{n_1}}}{\sqrt{2}}$ 
+	\item $s_1 \neq s_2: \; \Psi= \frac{\ket{\us}\ket{\ds} + \ket{\ds}\ket{\us} }{\sqrt{2}} \otimes \displaystyle\frac{\ket{\varphi_{n_1}} \ket{\varphi_{n_2}} -\ket{\varphi_{n_2}} \ket{\varphi_{n_1}}}{\sqrt{2}}$ 
+	\item oder: $\Psi= \frac{\ket{\us}\ket{\ds} - \ket{\ds}\ket{\us} }{\sqrt{2}} \otimes \displaystyle\frac{\ket{\varphi_{n_1}} \ket{\varphi_{n_2}} + \ket{\varphi_{n_2}} \ket{\varphi_{n_1}}}{\sqrt{2}}$ 
+\end{enumerate}
+\underline{Erklärung:} der Vertauschungsoperator muss liefern ein Minus-Vorzeichen, damit die Summe nicht $=0$ wird. Damit dies möglich ist, gibt es nur eine Möglichkeit: Orts- und Spinteile liefern unterschiedliche Vorzeichen (die von deren Symmetrie abhängen). 
+
+Also, für Heliumatom gibt es zwei Möglichkeiten: (Spin symm) $\otimes$ (Ort anti) oder (Spin anti) $\otimes$ (Ort symm). Oben haben wir: 
+\begin{itemize}
+	\item 3-mal Spin symmetrisch und Ort antisymmetrisch (1,2,3): Spin-Triplet - Orthohelium - Gesamtspin = 1
+	\item 1-mal Spin antisymmetrisch und Ort symmetrisch (4): Spin-Singlet - Parahelium -\\ Gesamtspin = 0
+\end{itemize}
+
+\section{Mehrere ununterscheidbare Teilchen}
+$\Psi(a, b, c, \dots) \in \Hilb = \Hilb^{(a)} \otimes \Hilb^{(b)} \otimes \Hilb^{(c)} \otimes \dots$. z.B. für Elektron: $a \sim (s_a, \vec{r_a}) $. \\ 
+Verallgemeinerung des Vertauschungsoperators: $\hS_{kl}\Psi(..., k,..., l, ...) = \Psi(..., l,..., k, ...)$. \\
+\underline{Ununterscheidbarkeit}: Observable $\hat{O}$ beliebig. $\forall \Psi\in\Hilb, \forall k,l: \braket{\Psi \mid\hat{O}\mid \Psi } = \braket{\hS_{kl}\Psi \mid \hat{O} \mid \hS_{kl} \Psi }$\\ 
+$\iff \left[ \hS_{kl}, \hat{O} \right] = 0$. 
+
+\borbox{Spin-statistics theorem}
+2 Aussagen über $\Psi$:
+\begin{enumerate}
+	\item $\Psi$ ist \underline{total} antisymmetrisch oder total symmetrisch:\\ 
+		Entweder: $\forall k,l: \;\; \hS_{kl} \Psi = \Psi$\\ 
+		Oder: $\forall k,l: \;\; \hS_{kl} \Psi = -\Psi$ 
+	\item Spin ganzzahlig $\implies$ symmetrisch (Bosonen)\\ 
+		Spin $\sfrac{1}{2}$-zahlig $\implies$ antisymmetrisch (Fermionen)
+\end{enumerate}
+\underline{Historisch:} Pauli principle $\rightarrow$ Atomstruktur
+\eorbox
+
+\newpage 
+\subsection{Pauli-Prinzip}
+Jeder Elektronenzustand mit gegebenen 4 Quantenzahlen n, l, m, s kann nur von einem Elektron besetzt werden. \\
+
+Wie sehen die Elektronenorbitale aus?
+\underline{Hartree-Fock (HF) Näherung mit N Elektronen:}
+
+$\Psi(1,2,\dots N) \approx \Psi_{HF}$
+\begin{enumerate}
+	\item Jedes Elektron hat genau einen Spin-Ort Zustand \\ 
+		"Spinorbital" $\ket{\phi_i} = \ket{s_i}\otimes \ket{\varphi_i}$
+		$\ket{\varphi_i(\vec{r_i})}$ ist "(Orts)orbital", $\ket{\us}, \ket{\ds}: \ket{s}$
+	\item Tensorprodukt $\ket{\phi_1}\ket{\phi_2}\ket{\phi_3}\dots \ket{\phi_N}$
+	\item Forderung, dass die Fermionen \underline{total} antisymmetrisch sind, ist durch folgende Gleichung postuliert (Wechselnde $\pm$-Vorzeichen kommen dadurch vor, dass jede gerade Vertauschung wieder + produziert): \\$\ket{\Psi_{HF}} = \displaystyle\frac{1}{\sqrt{N!}} \left[ \ket{\phi_1}\ket{\phi_2} \ket{\phi_3} \dots - \ket{\phi_2}\ket{\phi_1}\ket{\phi_3}\dots + \ket{\phi_2}\ket{\phi_3}\ket{\phi_1}\dots \right] $\\ 
+		N! Permutationen; Total antisymmetrisch
+	\item Minimiere Energieerwartungswert für den Grundzustand: \\ 
+		$E = min \braket{\Psi_{HF} \mid \hH \mid \Psi_{HF}}$: Wir suchen "bestmögliche" $\varphi_1, \varphi_2 \dots \varphi_N$, die den Energieerwartungswert minimieren
+	\item die Formel aus den Permutationen aus (3) lässt sich auch so umschreiben: \\ 
+		\[
+			\displaystyle\frac{1}{\sqrt{N!}}\displaystyle\sum_{P}\epsilon_{P_1\dots P_N} \phi_1(s_{P_1},\vra)\phi_2(s_{P_2}, \vrb)\dots (N)
+		\]
+		Aus der linearen Algebra erkennt man eine Determinante "\underline{Slater-Determinante}":
+		\[
+			= \displaystyle\frac{1}{\sqrt{N!}} 
+			\begin{vmatrix}
+				\phi_1(1) & \phi_2(1) & \phi_3(1) & \cdots & \phi_N(1) \\ 
+				\phi_1(2) & \phi_2(2) & \phi_3(2) & \cdots & \phi_N(2) \\  
+				\phi_1(3) & \phi_2(3) & \phi_3(3) & \cdots & \phi_N(3) \\ 
+				\vdots &    \vdots &    \vdots &    \ddots & \vdots    \\
+				\phi_1(N) & \cdots &    \cdots &    \cdots & \phi_N(N)
+			\end{vmatrix}
+		\]
+		Wobei: $\phi_i(j)$ ausgesprochen heißt "i-tes Spin-Orbital bestezt vom j-ten Teilchen". \\
+		\underline{Falls $\phi_i = \phi_j$ (i-te Spalete = j-te Spalte) bei $i \neq j \implies \ket{\Psi_{HF}} = 0$} (Antisymmetrie ist gebrochen)
+\end{enumerate}
+\begin{center}
+	\LARGE\textbf{Aus dieser Tatsache folgt sofort das Pauli-Prinzip: "Sollte man versuchen N Elektronen in N-1 Orbitale zu quetschen, verschwindet die Wellenfunktion"}
+\end{center}
+\newpage
+\section{Schalenmodel der Atome He, Ne}
+\begin{figure}[h]
+	\begin{center}
+		\includegraphics[width=0.8\textwidth]{./schalenmodel.png}
+	\end{center}
+\end{figure}
+\begin{itemize}
+	\item Helium: $l=0, m=0$ für beide Elektronen
+	\item Neon besitzt folgende Schalen (erste Schale (1) hat keine Subschalen, zweite Schale besteht aus 2 Subschalen (2 und 3)):
+		\begin{enumerate}
+			\item $n=1, l=0$
+			\item $n=2, l = 0$
+			\item $n=2, l=1, m \in \left\{ -1, 0, +1 \right\}$
+		\end{enumerate}
+		2. und 3. haben ungleiche Energie, obwohl n gleich bleibt. Dies folgt aus dem Term $\frac{l(l+1)}{r^2}$. \\ 
+
+		Die Elektronenabstoßung entfernt die Entartung bezüglich $l$. Üblicherweise bewirk diese, dass Zustände mit niedrigeren Werten von $l$ energetisch sinken.
+\end{itemize}
+\subsection{Warum kann man Fermionen nicht leich zusammenquetschen?}
+\begin{figure}[h]
+ 	\begin{center}
+ 		\includegraphics[width=0.7\textwidth]{./bos_ferm.png}
+ 	\end{center}
+ \end{figure}
+ \newpage
+
+ Neutronenstern von Gravitation zusammengehalten\\ 
+ Volumen des Sterns wird wesentlich von der Fermionischen Natur der Neutronen bestimmt. 
+
+\[
+	\Psi_{Boson} = \ket{\us} \phi(\vra) \otimes \ket{\us}\phi(\vra)
+\]
+Ist total symmetrisch. Jeder Zustand darf von vielen Teilchen besetzt werden.
+
+
+
+\end{document} 
